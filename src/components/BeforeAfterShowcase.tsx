@@ -3,7 +3,7 @@ import { ArrowRight, Columns2, MoveHorizontal, SlidersHorizontal } from 'lucide-
 import type { Language } from '../types';
 import { BEFORE_AFTER_PROJECTS } from '../data/projects';
 import { TRANSLATIONS } from '../data/translations';
-import { RevealBlock, ResilientImage } from './ui/MotionPrimitives';
+import { RevealBlock, ResilientImage, SectionDivider } from './ui/MotionPrimitives';
 
 interface BeforeAfterShowcaseProps {
   language: Language;
@@ -136,6 +136,7 @@ export const BeforeAfterShowcase: React.FC<BeforeAfterShowcaseProps> = ({ langua
         <ResilientImage
           src={activeProject.beforeImage}
           alt={`${activeProject.title[language]} — ${t.beforeLabel}`}
+          sizes="(max-width: 1200px) 100vw, 1200px"
           className="w-full h-full object-cover select-none"
         />
       );
@@ -152,8 +153,11 @@ export const BeforeAfterShowcase: React.FC<BeforeAfterShowcaseProps> = ({ langua
   return (
     <section
       id="transformations"
-      className="py-20 sm:py-28 bg-[#1C1B19] text-[#FAF8F4]"
+      className="pt-8 pb-20 sm:pt-10 sm:pb-28 bg-[#1C1B19] text-[#FAF8F4]"
     >
+      <div className="pb-12 sm:pb-16">
+        <SectionDivider variant="diamond" surface="charcoal" dark />
+      </div>
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         <RevealBlock>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">

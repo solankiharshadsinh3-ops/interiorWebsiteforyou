@@ -1,13 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import {
-  APIProvider,
-  AdvancedMarker,
-  InfoWindow,
-  Map as GoogleMap,
-  Pin,
-  useAdvancedMarkerRef,
-  useMapsLibrary,
-} from '@vis.gl/react-google-maps';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
   Clock,
@@ -26,102 +17,12 @@ import {
 import { TRANSLATIONS } from '../data/translations';
 import { RevealBlock, SectionDivider } from './ui/MotionPrimitives';
 
+const StudioMapEmbed = lazy(() => import('./StudioMapEmbed'));
+
 interface ContactAndLocationProps {
   language: Language;
   preselectedService: string;
 }
-
-const StudioMapScene: React.FC<{ language: Language }> = ({ language }) => {
-  const tLoc = TRANSLATIONS[language].location;
-  const placesLib = useMapsLibrary('places');
-  const [markerRef, marker] = useAdvancedMarkerRef();
-  const [infoOpen, setInfoOpen] = useState(true);
-  const [position, setPosition] = useState<{ lat: number; lng: number }>(
-    STUDIO_INFO.defaultCoordinates
-  );
-
-  // Resolve exact coordinates via Places API (New) when available
-  useEffect(() => {
-    if (!placesLib) return;
-    let cancelled = false;
-
-    const resolveStudioPlace = async () => {
-      try {
-        const PlaceClass = placesLib.Place;
-        if (PlaceClass && typeof PlaceClass.searchByText === 'function') {
-          const { places } = await PlaceClass.searchByText({
-            textQuery:
-              'KK Design Studio Trilok Glory Motera Ahmedabad Gujarat 380005',
-            fields: ['location', 'displayName'],
-            maxResultCount: 1,
-          });
-          if (!cancelled && places?.[0]?.location) {
-            setPosition({
-              lat: places[0].location.lat(),
-              lng: places[0].location.lng(),
-            });
-          }
-        }
-      } catch {
-        // Silently retain Motera default coordinates on quota/network error
-      }
-    };
-
-    resolveStudioPlace();
-    return () => {
-      cancelled = true;
-    };
-  }, [placesLib]);
-
-  return (
-    <GoogleMap
-      mapId="DEMO_MAP_ID"
-      defaultCenter={position}
-      center={position}
-      defaultZoom={16}
-      gestureHandling="cooperative"
-      internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
-      className="w-full h-full"
-    >
-      <AdvancedMarker
-        ref={markerRef}
-        position={position}
-        title={STUDIO_INFO.name}
-        onClick={() => setInfoOpen(true)}
-      >
-        <Pin
-          background="#1C1B19"
-          borderColor="#C8A870"
-          glyphColor="#C8A870"
-          scale={1.15}
-        />
-      </AdvancedMarker>
-
-      {infoOpen && marker && (
-        <InfoWindow
-          anchor={marker}
-          maxWidth={260}
-          onCloseClick={() => setInfoOpen(false)}
-        >
-          <div className="p-1 text-[#1C1B19]">
-            <p className="font-semibold text-sm mb-1">{STUDIO_INFO.name}</p>
-            <p className="text-xs text-[#57534E] leading-snug mb-2">
-              {STUDIO_INFO.address.line1}, {STUDIO_INFO.address.line2}
-            </p>
-            <a
-              href={STUDIO_INFO.googleMapsSearchUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-medium text-[#8C6B37] underline"
-            >
-              {tLoc.openMaps}
-            </a>
-          </div>
-        </InfoWindow>
-      )}
-    </GoogleMap>
-  );
-};
 
 export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
   language,
@@ -139,6 +40,24 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+  const mapContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = mapContainerRef.current;
+    if (!el || shouldLoadMap) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldLoadMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoadMap]);
 
   // Sync language change on spaceType option default or preselected service from spotlight CTA
   useEffect(() => {
@@ -195,7 +114,7 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
 
   return (
     <>
-      <SectionDivider />
+      <SectionDivider variant="arch" surface="ivory" />
 
       {/* 14. Contact & Project Inquiry Form */}
       <section id="contact" className="py-20 sm:py-28 bg-[#F3EFE7] scroll-mt-20">
@@ -486,6 +405,8 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
         </div>
       </section>
 
+      <SectionDivider variant="stepped" surface="alabaster" />
+
       {/* 15. Google Maps Location & Business Hours */}
       <section id="location" className="py-20 sm:py-28 bg-[#FAF8F4]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
@@ -503,17 +424,30 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-              {/* Interactive Google Map */}
-              <div className="lg:col-span-7 h-[340px] sm:h-[430px] rounded-xl overflow-hidden border border-[#E2DAC9] bg-[#EFE9DC]">
+              {/* Interactive Google Map (viewport-lazy loaded) */}
+              <div
+                ref={mapContainerRef}
+                className="lg:col-span-7 h-[340px] sm:h-[430px] rounded-xl overflow-hidden border border-[#E2DAC9] bg-[#EFE9DC]"
+              >
                 {mapsApiKey ? (
-                  <APIProvider
-                    apiKey={mapsApiKey}
-                    libraries={['marker', 'places']}
-                    language={language === 'en' ? 'en' : language}
-                    region="IN"
-                  >
-                    <StudioMapScene language={language} />
-                  </APIProvider>
+                  shouldLoadMap ? (
+                    <Suspense
+                      fallback={
+                        <div className="w-full h-full flex items-center justify-center bg-[#F3EFE7] text-xs text-[#57534E]">
+                          {STUDIO_INFO.name}
+                        </div>
+                      }
+                    >
+                      <StudioMapEmbed apiKey={mapsApiKey} language={language} />
+                    </Suspense>
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#F3EFE7]">
+                      <MapPin className="w-7 h-7 text-[#8C6B37] mb-2" />
+                      <p className="text-sm font-medium text-[#1C1B19]">
+                        {STUDIO_INFO.name}
+                      </p>
+                    </div>
+                  )
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#F3EFE7]">
                     <MapPin className="w-8 h-8 text-[#8C6B37] mb-3" />

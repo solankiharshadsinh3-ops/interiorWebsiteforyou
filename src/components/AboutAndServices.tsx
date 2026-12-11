@@ -71,7 +71,7 @@ export const AboutAndServices: React.FC<AboutAndServicesProps> = ({
         </div>
       </section>
 
-      <SectionDivider />
+      <SectionDivider variant="arch" surface="ivory" />
 
       {/* 3. Interior Design Services Overview */}
       <section id="services" className="py-20 sm:py-28 bg-[#F3EFE7]">
@@ -139,8 +139,10 @@ export const AboutAndServices: React.FC<AboutAndServicesProps> = ({
         </div>
       </section>
 
+      <SectionDivider variant="diamond" surface="alabaster" />
+
       {/* 4, 5, 6, 7. Dedicated Service Spotlights */}
-      <section className="py-16 sm:py-24 bg-[#FAF8F4] space-y-20 sm:space-y-28">
+      <section className="py-16 sm:py-24 bg-[#FAF8F4] space-y-16 sm:space-y-24">
         {EDITABLE_SERVICES.map((service, idx) => {
           const reversed = idx % 2 === 1;
           return (
@@ -156,7 +158,9 @@ export const AboutAndServices: React.FC<AboutAndServicesProps> = ({
                       reversed ? 'lg:order-2' : 'lg:order-1'
                     }`}
                   >
-                    <div className="group h-full min-h-[290px] sm:min-h-[380px] rounded-xl overflow-hidden border border-[#E2DAC9]">
+                    <div
+                      className={`group h-full min-h-[290px] sm:min-h-[380px] rounded-xl overflow-hidden border border-[#E2DAC9] float-slot-${idx}`}
+                    >
                       <ResilientImage
                         src={service.image}
                         alt={service.title[language]}
@@ -217,6 +221,11 @@ export const AboutAndServices: React.FC<AboutAndServicesProps> = ({
                   </div>
                 </div>
               </RevealBlock>
+              {idx < EDITABLE_SERVICES.length - 1 && (
+                <div className="pt-14 sm:pt-20">
+                  <SectionDivider variant="stepped" surface="transparent" />
+                </div>
+              )}
             </div>
           );
         })}

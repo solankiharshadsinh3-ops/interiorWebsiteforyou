@@ -20,12 +20,16 @@
     font-family: var(--font-sans);
     background-color: #FAF8F4;
     color: #1C1B19;
-    overflow-x: hidden;
+    overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     font-feature-settings: "kern" 1, "liga" 1;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   h1, h2, h3, .font-display {
@@ -33,29 +37,78 @@
     text-wrap: balance;
   }
 
-  /* Custom luxury scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+  /* Hide browser scrollbar while preserving smooth scrolling */
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
+}
 
-  ::-webkit-scrollbar-track {
-    background: #F3EFE7;
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
   }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
 
-  ::-webkit-scrollbar-thumb {
-    background: #C5B9A5;
-    border-radius: 4px;
+@keyframes floatHero {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
   }
+  50% {
+    transform: translate3d(0, -12px, 0) scale(1.05);
+  }
+}
 
-  ::-webkit-scrollbar-thumb:hover {
-    background: #8C6B37;
-  }
+.animate-float-gentle {
+  animation: floatGentle 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.float-slot-0 {
+  animation: floatGentle 3.8s ease-in-out 0s infinite;
+  will-change: transform;
+}
+
+.float-slot-1 {
+  animation: floatGentle 4.3s ease-in-out 0.65s infinite;
+  will-change: transform;
+}
+
+.float-slot-2 {
+  animation: floatGentle 4.7s ease-in-out 1.3s infinite;
+  will-change: transform;
+}
+
+.float-slot-3 {
+  animation: floatGentle 4.0s ease-in-out 1.95s infinite;
+  will-change: transform;
+}
+
+.animate-float-hero {
+  animation: floatHero 4.6s ease-in-out infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-float-gentle,
+  .animate-float-hero,
+  .float-slot-0,
+  .float-slot-1,
+  .float-slot-2,
+  .float-slot-3 {
+    animation: none !important;
+    transform: none !important;
   }
   *,
   *::before,

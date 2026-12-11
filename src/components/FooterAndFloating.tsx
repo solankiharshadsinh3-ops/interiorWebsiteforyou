@@ -3,6 +3,7 @@ import { ArrowUp, MessageCircle, Phone } from 'lucide-react';
 import type { Language } from '../types';
 import { STUDIO_INFO, buildWhatsAppUrl } from '../data/business';
 import { TRANSLATIONS } from '../data/translations';
+import { SectionDivider } from './ui/MotionPrimitives';
 
 interface FooterProps {
   language: Language;
@@ -15,8 +16,11 @@ export const Footer: React.FC<FooterProps> = ({ language, onLanguageChange }) =>
   const tLoc = TRANSLATIONS[language].location;
 
   return (
-    <footer className="bg-[#1C1B19] text-[#EDE8DF] border-t border-white/10">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
+    <footer className="bg-[#1C1B19] text-[#EDE8DF]">
+      <div className="pt-6">
+        <SectionDivider variant="diamond" surface="charcoal" dark />
+      </div>
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
           <div className="lg:col-span-4 space-y-4">
             <a
@@ -154,14 +158,14 @@ export const FloatingActions: React.FC<{ language: Language }> = ({ language }) 
   }, []);
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <>
       {showTop && (
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label={tFloat.backToTop}
           title={tFloat.backToTop}
-          className="w-11 h-11 rounded-full bg-[#FAF8F4] text-[#1C1B19] border border-[#D5CCB9] shadow-lg hover:bg-[#1C1B19] hover:text-[#FAF8F4] hover:border-[#1C1B19] active:scale-95 transition-all duration-200 flex items-center justify-center cursor-pointer"
+          className="fixed bottom-5 right-5 z-50 w-11 h-11 rounded-full bg-[#FAF8F4] text-[#1C1B19] border border-[#D5CCB9] shadow-lg hover:bg-[#1C1B19] hover:text-[#FAF8F4] hover:border-[#1C1B19] active:scale-95 transition-all duration-200 flex items-center justify-center cursor-pointer"
         >
           <ArrowUp className="w-4 h-4" />
         </button>
@@ -173,13 +177,13 @@ export const FloatingActions: React.FC<{ language: Language }> = ({ language }) 
         rel="noopener noreferrer"
         aria-label={tFloat.whatsappTooltip}
         title={tFloat.whatsappTooltip}
-        className="group relative flex items-center gap-2.5 h-12 px-4 sm:px-5 rounded-full bg-[#1F5E3B] text-white shadow-[0_10px_28px_rgba(28,27,25,0.28)] hover:bg-[#184D30] active:scale-95 transition-all duration-200"
+        className="fixed bottom-5 left-5 z-50 group flex items-center gap-2.5 h-12 px-4 sm:px-5 rounded-full bg-[#1F5E3B] text-white shadow-[0_10px_28px_rgba(28,27,25,0.28)] hover:bg-[#184D30] active:scale-95 transition-all duration-200"
       >
         <MessageCircle className="w-5 h-5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
         <span className="hidden sm:inline text-xs font-medium whitespace-nowrap">
           WhatsApp
         </span>
       </a>
-    </div>
+    </>
   );
 };

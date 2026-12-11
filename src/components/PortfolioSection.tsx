@@ -4,7 +4,7 @@ import type { Language, PortfolioItem, ProjectCategory } from '../types';
 import { PORTFOLIO_ITEMS } from '../data/projects';
 import { TRANSLATIONS } from '../data/translations';
 import { buildWhatsAppUrl } from '../data/business';
-import { RevealBlock, ResilientImage } from './ui/MotionPrimitives';
+import { RevealBlock, ResilientImage, SectionDivider } from './ui/MotionPrimitives';
 
 interface PortfolioSectionProps {
   language: Language;
@@ -53,7 +53,9 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language }) 
   ];
 
   return (
-    <section id="portfolio" className="py-20 sm:py-28 bg-[#FAF8F4]">
+    <>
+      <SectionDivider variant="arch" surface="ivory" />
+      <section id="portfolio" className="py-20 sm:py-28 bg-[#FAF8F4]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         <RevealBlock>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -273,6 +275,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language }) 
           </div>
         </div>
       )}
-    </section>
+      </section>
+    </>
   );
 };

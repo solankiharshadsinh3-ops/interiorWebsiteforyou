@@ -1,14 +1,23 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import type { Language } from './types';
 import { ScrollProgressBar } from './components/ui/MotionPrimitives';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { AboutAndServices } from './components/AboutAndServices';
-import { PortfolioSection } from './components/PortfolioSection';
-import { BeforeAfterShowcase } from './components/BeforeAfterShowcase';
-import { ProcessTrustFaq } from './components/ProcessTrustFaq';
-import { ContactAndLocation } from './components/ContactAndLocation';
 import { FloatingActions, Footer } from './components/FooterAndFloating';
+
+const PortfolioSection = lazy(() =>
+  import('./components/PortfolioSection').then((m) => ({ default: m.PortfolioSection }))
+);
+const BeforeAfterShowcase = lazy(() =>
+  import('./components/BeforeAfterShowcase').then((m) => ({ default: m.BeforeAfterShowcase }))
+);
+const ProcessTrustFaq = lazy(() =>
+  import('./components/ProcessTrustFaq').then((m) => ({ default: m.ProcessTrustFaq }))
+);
+const ContactAndLocation = lazy(() =>
+  import('./components/ContactAndLocation').then((m) => ({ default: m.ContactAndLocation }))
+);
 
 export default function App() {
   const [language, setLanguage] = useState<Language>(() => {
@@ -67,13 +76,21 @@ export default function App() {
           language={language}
           onSelectServiceForInquiry={(title) => setPreselectedService(title)}
         />
-        <PortfolioSection language={language} />
-        <BeforeAfterShowcase language={language} />
-        <ProcessTrustFaq language={language} />
-        <ContactAndLocation
-          language={language}
-          preselectedService={preselectedService}
-        />
+        <Suspense fallback={<div className="min-h-[480px] bg-[#FAF8F4]" aria-hidden="true" />}>
+          <PortfolioSection language={language} />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-[520px] bg-[#1C1B19]" aria-hidden="true" />}>
+          <BeforeAfterShowcase language={language} />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-[480px] bg-[#FAF8F4]" aria-hidden="true" />}>
+          <ProcessTrustFaq language={language} />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-[520px] bg-[#F3EFE7]" aria-hidden="true" />}>
+          <ContactAndLocation
+            language={language}
+            preselectedService={preselectedService}
+          />
+        </Suspense>
       </main>
 
       <Footer language={language} onLanguageChange={setLanguage} />

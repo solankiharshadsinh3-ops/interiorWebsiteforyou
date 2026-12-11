@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
 import type { Language } from '../types';
+import { STUDIO_INFO } from '../data/business';
 import { TRANSLATIONS } from '../data/translations';
 
 interface HeaderProps {
@@ -14,20 +15,44 @@ const LANGUAGE_LABELS: { code: Language; short: string; native: string }[] = [
   { code: 'hi', short: 'हिं', native: 'हिन्दी' },
 ];
 
+const SECTION_IDS = ['about', 'services', 'portfolio', 'transformations', 'contact'] as const;
+
 export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) => {
   const t = TRANSLATIONS[language];
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('');
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 36);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-30% 0px -55% 0px', threshold: [0.1, 0.35] }
+    );
+
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -50,34 +75,74 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
     };
   }, []);
 
-  const navLinkClass = `text-[13px] font-medium tracking-[0.02em] transition-colors duration-200 whitespace-nowrap shrink-0 py-1 border-b border-transparent ${
-    scrolled
-      ? 'text-[#2B2925] hover:text-[#8C6B37] hover:border-[#8C6B37]/40'
-      : 'text-white/90 hover:text-white hover:border-white/50'
-  }`;
+  const getNavLinkClass = (sectionId: string) => {
+    const isActive = activeSection === sectionId;
+    return `relative text-[13px] font-medium tracking-[0.03em] transition-colors duration-200 whitespace-nowrap shrink-0 py-1.5 after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[1.5px] after:transition-transform after:duration-200 after:origin-left ${
+      isActive
+        ? scrolled
+          ? 'text-[#8C6B37] after:bg-[#8C6B37] after:scale-x-100'
+          : 'text-[#E5D5B5] after:bg-[#C8A870] after:scale-x-100'
+        : scrolled
+        ? 'text-[#2B2925] hover:text-[#8C6B37] after:bg-[#8C6B37] after:scale-x-0 hover:after:scale-x-100'
+        : 'text-white/85 hover:text-white after:bg-[#C8A870] after:scale-x-0 hover:after:scale-x-100'
+    }`;
+  };
+
+  const serviceDropdownItems = [
+    { num: '01', href: '#service-residential', label: t.nav.residential },
+    { num: '02', href: '#service-kitchen', label: t.nav.kitchen },
+    { num: '03', href: '#service-bedroom-living', label: t.nav.bedroomLiving },
+    { num: '04', href: '#service-commercial', label: t.nav.commercial },
+  ];
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#FAF8F4]/95 backdrop-blur-md border-b border-[#E2DAC9] shadow-[0_2px_16px_rgba(28,27,25,0.04)]'
-          : 'bg-gradient-to-b from-[#1C1B19]/70 via-[#1C1B19]/30 to-transparent'
+          ? 'bg-[#FAF8F4]/95 backdrop-blur-lg border-b border-[#DDD4C2] shadow-[0_4px_24px_rgba(28,27,25,0.06)]'
+          : 'bg-[#161513]/45 backdrop-blur-md border-b border-white/12'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
-        {/* Zone 1: Single text element Brand Wordmark */}
+      <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
+        {/* Zone 1: Bespoke Architectural Brand Lockup */}
         <a
           href="#hero"
-          className={`font-display text-xl sm:text-2xl font-medium tracking-[0.06em] whitespace-nowrap shrink-0 transition-colors ${
+          className={`inline-flex items-center gap-2.5 sm:gap-3 whitespace-nowrap min-w-0 transition-colors ${
             scrolled ? 'text-[#1C1B19]' : 'text-white'
           }`}
         >
-          KK DESIGN STUDIO
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 28 28"
+            fill="none"
+            aria-hidden="true"
+            className="hidden min-[360px]:block w-6 h-6 sm:w-7 sm:h-7 shrink-0"
+          >
+            <rect
+              x="1.5"
+              y="1.5"
+              width="25"
+              height="25"
+              rx="2"
+              stroke={scrolled ? '#8C6B37' : '#C8A870'}
+              strokeWidth="1.25"
+            />
+            <path
+              d="M8.5 8V20M8.5 14L14.5 8M10.5 12L15 20M16.5 8V20M16.5 14L21 8M18 12.5L21.5 20"
+              stroke={scrolled ? '#1C1B19' : '#FAF8F4'}
+              strokeWidth="1.25"
+              strokeLinecap="square"
+            />
+          </svg>
+          <span className="font-display text-[15px] sm:text-xl lg:text-[22px] font-medium tracking-[0.06em] sm:tracking-[0.12em] truncate">
+            KK DESIGN STUDIO
+          </span>
         </a>
 
-        {/* Zone 2: Clean single-line Navigation Links */}
+        {/* Zone 2: Refined Single-Line Editorial Navigation */}
         <nav className="hidden lg:flex items-center gap-7" aria-label="Primary">
-          <a href="#about" className={navLinkClass}>
+          <a href="#about" className={getNavLinkClass('about')}>
             {t.nav.about}
           </a>
 
@@ -91,7 +156,7 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
               type="button"
               onClick={() => setServicesOpen((prev) => !prev)}
               aria-expanded={servicesOpen}
-              className={`${navLinkClass} inline-flex items-center gap-1 cursor-pointer`}
+              className={`${getNavLinkClass('services')} inline-flex items-center gap-1.5 cursor-pointer`}
             >
               <span>{t.nav.services}</span>
               <ChevronDown
@@ -102,67 +167,53 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
             </button>
 
             {servicesOpen && (
-              <div className="absolute left-0 top-full pt-2 w-60 z-50">
-                <div className="bg-[#FAF8F4] border border-[#E2DAC9] rounded-lg shadow-[0_12px_32px_rgba(28,27,25,0.12)] py-2">
+              <div className="absolute left-0 top-full pt-3 w-64 z-50">
+                <div className="bg-[#FAF8F4] border border-[#DDD4C2] rounded-lg shadow-[0_16px_40px_rgba(28,27,25,0.14)] py-2 overflow-hidden">
                   <a
                     href="#services"
                     onClick={() => setServicesOpen(false)}
-                    className="block px-4 py-2 text-xs font-semibold text-[#8C6B37] hover:bg-[#F3EFE7] transition-colors"
+                    className="flex items-center justify-between px-4 py-2.5 text-xs font-semibold tracking-[0.04em] text-[#8C6B37] hover:bg-[#F3EFE7] transition-colors"
                   >
-                    {t.nav.allServices}
+                    <span>{t.nav.allServices}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                   <div className="my-1 border-t border-[#EAE3D5]" />
-                  <a
-                    href="#service-residential"
-                    onClick={() => setServicesOpen(false)}
-                    className="block px-4 py-2 text-sm text-[#1C1B19] hover:bg-[#F3EFE7] hover:text-[#8C6B37] transition-colors"
-                  >
-                    {t.nav.residential}
-                  </a>
-                  <a
-                    href="#service-kitchen"
-                    onClick={() => setServicesOpen(false)}
-                    className="block px-4 py-2 text-sm text-[#1C1B19] hover:bg-[#F3EFE7] hover:text-[#8C6B37] transition-colors"
-                  >
-                    {t.nav.kitchen}
-                  </a>
-                  <a
-                    href="#service-bedroom-living"
-                    onClick={() => setServicesOpen(false)}
-                    className="block px-4 py-2 text-sm text-[#1C1B19] hover:bg-[#F3EFE7] hover:text-[#8C6B37] transition-colors"
-                  >
-                    {t.nav.bedroomLiving}
-                  </a>
-                  <a
-                    href="#service-commercial"
-                    onClick={() => setServicesOpen(false)}
-                    className="block px-4 py-2 text-sm text-[#1C1B19] hover:bg-[#F3EFE7] hover:text-[#8C6B37] transition-colors"
-                  >
-                    {t.nav.commercial}
-                  </a>
+                  {serviceDropdownItems.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setServicesOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 text-sm text-[#1C1B19] hover:bg-[#F3EFE7] hover:text-[#8C6B37] transition-colors"
+                    >
+                      <span className="text-[11px] font-medium text-[#8C6B37] tabular-nums">
+                        {item.num}
+                      </span>
+                      <span>{item.label}</span>
+                    </a>
+                  ))}
                 </div>
               </div>
             )}
           </div>
 
-          <a href="#portfolio" className={navLinkClass}>
+          <a href="#portfolio" className={getNavLinkClass('portfolio')}>
             {t.nav.portfolio}
           </a>
-          <a href="#transformations" className={navLinkClass}>
+          <a href="#transformations" className={getNavLinkClass('transformations')}>
             {t.nav.transformations}
           </a>
-          <a href="#contact" className={navLinkClass}>
+          <a href="#contact" className={getNavLinkClass('contact')}>
             {t.nav.contact}
           </a>
         </nav>
 
-        {/* Zone 3: Language Switcher & Primary Action */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Language Switcher & Executive CTA */}
+        <div className="flex items-center gap-1.5 sm:gap-3.5 shrink-0">
           <div
             className={`flex items-center rounded-md p-0.5 border transition-colors ${
               scrolled
-                ? 'bg-[#F3EFE7] border-[#DDD4C2]'
-                : 'bg-black/30 backdrop-blur-sm border-white/25'
+                ? 'bg-[#F3EFE7] border-[#D5CCB9]'
+                : 'bg-white/10 border-white/20'
             }`}
             role="group"
             aria-label="Language switcher"
@@ -175,11 +226,11 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
                   type="button"
                   onClick={() => onLanguageChange(item.code)}
                   title={item.native}
-                  className={`px-2 py-1 text-[11px] font-medium rounded transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`px-1.5 sm:px-2.5 py-1 text-[11px] font-medium rounded transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     active
                       ? scrolled
-                        ? 'bg-[#1C1B19] text-[#FAF8F4]'
-                        : 'bg-[#FAF8F4] text-[#1C1B19]'
+                        ? 'bg-[#1C1B19] text-[#FAF8F4] shadow-xs'
+                        : 'bg-[#FAF8F4] text-[#1C1B19] shadow-xs'
                       : scrolled
                       ? 'text-[#57534E] hover:text-[#1C1B19]'
                       : 'text-white/80 hover:text-white'
@@ -193,13 +244,14 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
 
           <a
             href="#contact"
-            className={`hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-medium rounded-md transition-all duration-200 whitespace-nowrap shrink-0 ${
+            className={`hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-medium tracking-[0.02em] rounded-md transition-all duration-200 whitespace-nowrap shrink-0 ${
               scrolled
                 ? 'bg-[#1C1B19] text-[#FAF8F4] hover:bg-[#8C6B37] active:scale-[0.98]'
-                : 'bg-[#FAF8F4] text-[#1C1B19] hover:bg-[#E8E1D3] active:scale-[0.98]'
+                : 'bg-[#C8A870] text-[#1C1B19] hover:bg-[#D9BD8B] active:scale-[0.98]'
             }`}
           >
-            {t.nav.bookConsultation}
+            <span>{t.nav.bookConsultation}</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
 
           <button
@@ -207,8 +259,10 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
-            className={`lg:hidden p-2 rounded-md transition-colors cursor-pointer min-w-[40px] min-h-[40px] flex items-center justify-center ${
-              scrolled ? 'text-[#1C1B19] hover:bg-[#EFE9DC]' : 'text-white hover:bg-white/15'
+            className={`lg:hidden p-2 rounded-md border transition-colors cursor-pointer w-10 h-10 shrink-0 flex items-center justify-center ${
+              scrolled
+                ? 'text-[#1C1B19] border-[#D5CCB9] bg-[#F3EFE7]/70 hover:bg-[#EFE9DC]'
+                : 'text-white border-white/25 bg-white/10 hover:bg-white/20'
             }`}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -218,15 +272,15 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
 
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#FAF8F4] border-t border-[#E2DAC9] shadow-lg px-6 py-5 space-y-4">
-          <div className="grid grid-cols-1 gap-1">
+        <div className="lg:hidden bg-[#FAF8F4] border-t border-[#DDD4C2] shadow-[0_16px_40px_rgba(28,27,25,0.14)] px-5 py-5 space-y-4">
+          <div className="divide-y divide-[#EAE3D5]">
             {[
               { href: '#about', label: t.nav.about },
               { href: '#services', label: t.nav.services },
-              { href: '#service-residential', label: `— ${t.nav.residential}` },
-              { href: '#service-kitchen', label: `— ${t.nav.kitchen}` },
-              { href: '#service-bedroom-living', label: `— ${t.nav.bedroomLiving}` },
-              { href: '#service-commercial', label: `— ${t.nav.commercial}` },
+              { href: '#service-residential', label: `01 · ${t.nav.residential}`, sub: true },
+              { href: '#service-kitchen', label: `02 · ${t.nav.kitchen}`, sub: true },
+              { href: '#service-bedroom-living', label: `03 · ${t.nav.bedroomLiving}`, sub: true },
+              { href: '#service-commercial', label: `04 · ${t.nav.commercial}`, sub: true },
               { href: '#portfolio', label: t.nav.portfolio },
               { href: '#transformations', label: t.nav.transformations },
               { href: '#process', label: t.nav.process },
@@ -236,19 +290,35 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2.5 px-3 text-sm font-medium text-[#1C1B19] hover:bg-[#F3EFE7] hover:text-[#8C6B37] rounded-md transition-colors"
+                className={`block py-2.5 px-2 transition-colors ${
+                  item.sub
+                    ? 'pl-5 text-xs font-medium text-[#57534E] hover:text-[#8C6B37]'
+                    : 'text-sm font-medium text-[#1C1B19] hover:text-[#8C6B37]'
+                }`}
               >
                 {item.label}
               </a>
             ))}
           </div>
-          <a
-            href="#contact"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block w-full text-center py-3 px-4 text-sm font-medium bg-[#1C1B19] text-[#FAF8F4] rounded-md hover:bg-[#8C6B37] transition-colors"
-          >
-            {t.nav.bookConsultation}
-          </a>
+
+          <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <a
+              href="#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 text-sm font-medium bg-[#1C1B19] text-[#FAF8F4] rounded-md hover:bg-[#8C6B37] transition-colors"
+            >
+              <span>{t.nav.bookConsultation}</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <a
+              href={STUDIO_INFO.phoneHref}
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 text-sm font-medium border border-[#D5CCB9] text-[#1C1B19] bg-[#F3EFE7] rounded-md hover:border-[#8C6B37] transition-colors tabular-nums"
+            >
+              <Phone className="w-4 h-4 text-[#8C6B37]" />
+              <span>{STUDIO_INFO.phoneDisplay}</span>
+            </a>
+          </div>
         </div>
       )}
     </header>

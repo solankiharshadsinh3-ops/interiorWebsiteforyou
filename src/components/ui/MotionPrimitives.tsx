@@ -41,41 +41,119 @@ export const ScrollProgressBar: React.FC = () => {
   );
 };
 
-export const SectionDivider: React.FC<{ dark?: boolean }> = ({ dark = false }) => {
+export type DividerVariant = 'diamond' | 'arch' | 'stepped';
+export type DividerSurface = 'ivory' | 'alabaster' | 'charcoal' | 'transparent';
+
+interface SectionDividerProps {
+  dark?: boolean;
+  variant?: DividerVariant;
+  surface?: DividerSurface;
+}
+
+const SURFACE_BG: Record<DividerSurface, string> = {
+  ivory: 'bg-[#FAF8F4]',
+  alabaster: 'bg-[#F3EFE7]',
+  charcoal: 'bg-[#1C1B19]',
+  transparent: 'bg-transparent',
+};
+
+export const SectionDivider: React.FC<SectionDividerProps> = ({
+  dark,
+  variant = 'diamond',
+  surface = 'transparent',
+}) => {
+  const isDark = dark ?? surface === 'charcoal';
+  const lineLeft = isDark
+    ? 'bg-gradient-to-r from-transparent via-white/15 to-[#C8A870]/45'
+    : 'bg-gradient-to-r from-transparent via-[#D5CCB9]/65 to-[#8C6B37]/45';
+  const lineRight = isDark
+    ? 'bg-gradient-to-l from-transparent via-white/15 to-[#C8A870]/45'
+    : 'bg-gradient-to-l from-transparent via-[#D5CCB9]/65 to-[#8C6B37]/45';
+  const strokeColor = isDark ? '#C8A870' : '#8C6B37';
+  const subtleColor = isDark ? 'rgba(255,255,255,0.28)' : 'rgba(140,107,55,0.35)';
+
   return (
-    <div className="w-full py-2 flex items-center justify-center" aria-hidden="true">
-      <div className="w-full max-w-[1200px] px-6 lg:px-10 flex items-center gap-4">
-        <div
-          className={`h-px flex-1 ${
-            dark
-              ? 'bg-gradient-to-r from-transparent via-white/15 to-white/25'
-              : 'bg-gradient-to-r from-transparent via-[#D5CCB9]/60 to-[#C8A870]/50'
-          }`}
-        />
-        <div className="flex items-center gap-2 shrink-0">
-          <span
-            className={`w-1.5 h-1.5 rotate-45 border ${
-              dark ? 'border-[#C8A870]/70' : 'border-[#8C6B37]/60'
-            }`}
-          />
-          <span
-            className={`w-2 h-2 rotate-45 ${
-              dark ? 'bg-[#C8A870]/60' : 'bg-[#8C6B37]/40'
-            }`}
-          />
-          <span
-            className={`w-1.5 h-1.5 rotate-45 border ${
-              dark ? 'border-[#C8A870]/70' : 'border-[#8C6B37]/60'
-            }`}
-          />
-        </div>
-        <div
-          className={`h-px flex-1 ${
-            dark
-              ? 'bg-gradient-to-l from-transparent via-white/15 to-white/25'
-              : 'bg-gradient-to-l from-transparent via-[#D5CCB9]/60 to-[#C8A870]/50'
-          }`}
-        />
+    <div
+      className={`w-full py-2 sm:py-3 flex items-center justify-center ${SURFACE_BG[surface]}`}
+      aria-hidden="true"
+    >
+      <div className="w-full max-w-[1200px] px-5 sm:px-8 flex items-center gap-4 sm:gap-5">
+        <div className={`h-px flex-1 ${lineLeft}`} />
+
+        {variant === 'diamond' && (
+          <div className="flex items-center gap-2 shrink-0">
+            <span
+              className="w-4 h-px hidden sm:inline-block"
+              style={{ backgroundColor: subtleColor }}
+            />
+            <span
+              className="w-1.5 h-1.5 rotate-45 border"
+              style={{ borderColor: strokeColor }}
+            />
+            <span
+              className="w-2.5 h-2.5 rotate-45 border flex items-center justify-center"
+              style={{ borderColor: strokeColor }}
+            >
+              <span
+                className="w-1 h-1"
+                style={{ backgroundColor: strokeColor }}
+              />
+            </span>
+            <span
+              className="w-1.5 h-1.5 rotate-45 border"
+              style={{ borderColor: strokeColor }}
+            />
+            <span
+              className="w-4 h-px hidden sm:inline-block"
+              style={{ backgroundColor: subtleColor }}
+            />
+          </div>
+        )}
+
+        {variant === 'arch' && (
+          <svg
+            width="44"
+            height="14"
+            viewBox="0 0 44 14"
+            fill="none"
+            className="shrink-0"
+          >
+            <path
+              d="M2 12H13C13 6.477 17.029 2 22 2C26.971 2 31 6.477 31 12H42"
+              stroke={strokeColor}
+              strokeWidth="1"
+              strokeLinecap="round"
+            />
+            <circle cx="22" cy="8.5" r="1.5" fill={strokeColor} />
+          </svg>
+        )}
+
+        {variant === 'stepped' && (
+          <svg
+            width="48"
+            height="12"
+            viewBox="0 0 48 12"
+            fill="none"
+            className="shrink-0"
+          >
+            <path
+              d="M0 6H12V2H36V10H12V6M36 6H48"
+              stroke={strokeColor}
+              strokeWidth="0.95"
+              opacity="0.85"
+            />
+            <line
+              x1="24"
+              y1="0"
+              x2="24"
+              y2="12"
+              stroke={subtleColor}
+              strokeWidth="0.9"
+            />
+          </svg>
+        )}
+
+        <div className={`h-px flex-1 ${lineRight}`} />
       </div>
     </div>
   );
@@ -111,7 +189,7 @@ export const RevealBlock: React.FC<RevealBlockProps> = ({
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
 
     observer.observe(el);
@@ -121,10 +199,10 @@ export const RevealBlock: React.FC<RevealBlockProps> = ({
   return (
     <div
       ref={ref}
-      className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+      className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 will-change-[opacity,transform]'
       } ${className}`}
-      style={{ transitionDelay: `${delayMs}ms` }}
+      style={delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
     >
       {children}
     </div>
@@ -136,6 +214,7 @@ interface ResilientImageProps {
   alt: string;
   className?: string;
   eager?: boolean;
+  sizes?: string;
   fallbackTitle?: string;
 }
 
@@ -144,10 +223,14 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   alt,
   className = '',
   eager = false,
+  sizes = '(max-width: 768px) 100vw, 50vw',
   fallbackTitle,
 }) => {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
+
+  const isLocalOptimized = src.startsWith('/src/assets/images/') && src.endsWith('.jpg');
+  const base = isLocalOptimized ? src.slice(0, -4) : '';
 
   if (failed) {
     return (
@@ -168,20 +251,37 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
     <div className="relative w-full h-full overflow-hidden bg-[#EAE3D5]">
       {!loaded && (
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#EAE3D5] via-[#F2ECE0] to-[#EAE3D5] animate-pulse"
+          className="absolute inset-0 bg-[#EAE3D5]"
           aria-hidden="true"
         />
       )}
-      <img
-        src={src}
-        alt={alt}
-        loading={eager ? 'eager' : 'lazy'}
-        decoding={eager ? 'sync' : 'async'}
-        referrerPolicy="no-referrer"
-        onLoad={() => setLoaded(true)}
-        onError={() => setFailed(true)}
-        className={`transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'} ${className}`}
-      />
+      <picture className="block w-full h-full">
+        {isLocalOptimized && (
+          <>
+            <source
+              type="image/avif"
+              srcSet={`${base}-768.avif 768w, ${base}.avif 1376w`}
+              sizes={sizes}
+            />
+            <source
+              type="image/webp"
+              srcSet={`${base}-768.webp 768w, ${base}.webp 1376w`}
+              sizes={sizes}
+            />
+          </>
+        )}
+        <img
+          src={src}
+          alt={alt}
+          loading={eager ? 'eager' : 'lazy'}
+          fetchPriority={eager ? 'high' : 'auto'}
+          decoding={eager ? 'sync' : 'async'}
+          referrerPolicy="no-referrer"
+          onLoad={() => setLoaded(true)}
+          onError={() => setFailed(true)}
+          className={`transition-opacity duration-300 ${loaded || eager ? 'opacity-100' : 'opacity-0'} ${className}`}
+        />
+      </picture>
     </div>
   );
 };

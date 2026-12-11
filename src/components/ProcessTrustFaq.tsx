@@ -19,7 +19,7 @@ export const ProcessTrustFaq: React.FC<ProcessTrustFaqProps> = ({ language }) =>
 
   return (
     <>
-      <SectionDivider />
+      <SectionDivider variant="diamond" surface="ivory" />
 
       {/* 10. Why Choose Us */}
       <section className="py-20 sm:py-28 bg-[#FAF8F4]">
@@ -57,6 +57,8 @@ export const ProcessTrustFaq: React.FC<ProcessTrustFaqProps> = ({ language }) =>
           </div>
         </div>
       </section>
+
+      <SectionDivider variant="stepped" surface="ivory" />
 
       {/* 11. Our Design Process */}
       <section id="process" className="py-20 sm:py-28 bg-[#F3EFE7] scroll-mt-20">
@@ -102,6 +104,8 @@ export const ProcessTrustFaq: React.FC<ProcessTrustFaqProps> = ({ language }) =>
           </div>
         </div>
       </section>
+
+      <SectionDivider variant="arch" surface="alabaster" />
 
       {/* 12. Verified Google Rating & Client Trust */}
       <section className="py-20 sm:py-24 bg-[#FAF8F4]">
@@ -154,7 +158,7 @@ export const ProcessTrustFaq: React.FC<ProcessTrustFaqProps> = ({ language }) =>
         </div>
       </section>
 
-      <SectionDivider />
+      <SectionDivider variant="diamond" surface="ivory" />
 
       {/* 13. Frequently Asked Questions */}
       <section className="py-20 sm:py-28 bg-[#FAF8F4]">

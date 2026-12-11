@@ -23,7 +23,8 @@ export const Hero: React.FC<HeroProps> = ({ language }) => {
           src={HERO_IMAGE}
           alt="KK Design Studio luxury contemporary living room interior in Ahmedabad"
           eager
-          className="w-full h-full object-cover object-center scale-[1.01]"
+          sizes="100vw"
+          className="w-full h-full object-cover object-center animate-float-hero"
         />
         <div
           className="absolute inset-0 bg-gradient-to-t from-[#161513]/90 via-[#161513]/45 to-[#161513]/35"
