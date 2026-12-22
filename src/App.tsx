@@ -22,7 +22,7 @@ const ContactAndLocation = lazy(() =>
 export default function App() {
   const [language, setLanguage] = useState<Language>(() => {
     try {
-      const saved = window.localStorage.getItem('kk_studio_lang');
+      const saved = window.localStorage.getItem('woodcast_design_lang');
       if (saved === 'en' || saved === 'gu' || saved === 'hi') return saved;
     } catch {
       // Ignore storage access errors
@@ -36,7 +36,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = language;
     try {
-      window.localStorage.setItem('kk_studio_lang', language);
+      window.localStorage.setItem('woodcast_design_lang', language);
     } catch {
       // Ignore storage access errors
     }

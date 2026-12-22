@@ -1,19 +1,15 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
-  Clock,
   ExternalLink,
+  Instagram,
   MapPin,
   MessageCircle,
   Phone,
   Send,
 } from 'lucide-react';
 import type { Language } from '../types';
-import {
-  STUDIO_INFO,
-  buildWhatsAppUrl,
-  isStudioOpenNowIST,
-} from '../data/business';
+import { STUDIO_INFO, buildWhatsAppUrl } from '../data/business';
 import { TRANSLATIONS } from '../data/translations';
 import { RevealBlock, SectionDivider } from './ui/MotionPrimitives';
 
@@ -35,9 +31,10 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [spaceType, setSpaceType] = useState(tContact.form.spaceOptions[0]);
-  const [area, setArea] = useState('');
-  const [message, setMessage] = useState('');
+  const [serviceRequired, setServiceRequired] = useState(
+    tContact.form.serviceOptions[0]
+  );
+  const [details, setDetails] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const [shouldLoadMap, setShouldLoadMap] = useState(false);
@@ -59,16 +56,13 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
     return () => observer.disconnect();
   }, [shouldLoadMap]);
 
-  // Sync language change on spaceType option default or preselected service from spotlight CTA
   useEffect(() => {
     if (preselectedService) {
-      setSpaceType(preselectedService);
+      setServiceRequired(preselectedService);
     } else {
-      setSpaceType(tContact.form.spaceOptions[0]);
+      setServiceRequired(tContact.form.serviceOptions[0]);
     }
-  }, [preselectedService, language, tContact.form.spaceOptions]);
-
-  const { isOpen, dayIndex } = isStudioOpenNowIST();
+  }, [preselectedService, language, tContact.form.serviceOptions]);
 
   const validate = () => {
     const nextErrors: Record<string, string> = {};
@@ -82,8 +76,8 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
     if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       nextErrors.email = tContact.form.errors.emailInvalid;
     }
-    if (!message.trim()) {
-      nextErrors.message = tContact.form.errors.messageRequired;
+    if (!details.trim()) {
+      nextErrors.details = tContact.form.errors.detailsRequired;
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -97,12 +91,12 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
 
   const buildInquiryWhatsAppHref = () => {
     const lines = [
-      `Hello KK Design Studio,`,
+      `Hello Woodcast Design,`,
       `Name: ${name.trim() || 'Prospective Client'}`,
       phone.trim() ? `Phone: ${phone.trim()}` : '',
-      `Project Type: ${spaceType}`,
-      area.trim() ? `Area / Location: ${area.trim()}` : '',
-      message.trim() ? `Notes: ${message.trim()}` : '',
+      email.trim() ? `Email: ${email.trim()}` : '',
+      `Service Required: ${serviceRequired}`,
+      details.trim() ? `Project Details: ${details.trim()}` : '',
     ]
       .filter(Boolean)
       .join('\n');
@@ -116,7 +110,7 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
     <>
       <SectionDivider variant="arch" surface="ivory" />
 
-      {/* 14. Contact & Project Inquiry Form */}
+      {/* 14. Contact & Project Inquiry Section */}
       <section id="contact" className="py-20 sm:py-28 bg-[#F3EFE7] scroll-mt-20">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <RevealBlock>
@@ -138,6 +132,18 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
                 </div>
 
                 <div className="pt-6 border-t border-[#DDD4C2] space-y-4">
+                  <div className="flex items-start gap-3.5 text-sm text-[#1C1B19]">
+                    <span className="w-10 h-10 rounded-md bg-[#FAF8F4] border border-[#E2DAC9] flex items-center justify-center shrink-0">
+                      <MapPin className="w-4 h-4 text-[#8C6B37]" />
+                    </span>
+                    <div>
+                      <p className="text-xs text-[#57534E]">{STUDIO_INFO.name}</p>
+                      <p className="text-sm text-[#1C1B19] leading-relaxed">
+                        {STUDIO_INFO.address.shortLocation}
+                      </p>
+                    </div>
+                  </div>
+
                   <a
                     href={STUDIO_INFO.phoneHref}
                     className="flex items-center gap-3.5 text-sm text-[#1C1B19] hover:text-[#8C6B37] transition-colors"
@@ -172,24 +178,42 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
                     </div>
                   </a>
 
-                  <div className="flex items-start gap-3.5 text-sm text-[#1C1B19]">
+                  <a
+                    href={STUDIO_INFO.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3.5 text-sm text-[#1C1B19] hover:text-[#8C6B37] transition-colors"
+                  >
                     <span className="w-10 h-10 rounded-md bg-[#FAF8F4] border border-[#E2DAC9] flex items-center justify-center shrink-0">
-                      <MapPin className="w-4 h-4 text-[#8C6B37]" />
+                      <Instagram className="w-4 h-4 text-[#8C6B37]" />
                     </span>
                     <div>
-                      <p className="text-xs text-[#57534E]">{tLoc.addressTitle}</p>
-                      <p className="text-sm text-[#1C1B19] leading-relaxed">
-                        {STUDIO_INFO.address.full}
-                      </p>
+                      <p className="text-xs text-[#57534E]">{tLoc.instagramLink}</p>
+                      <p className="font-medium">{STUDIO_INFO.instagramHandle}</p>
                     </div>
-                  </div>
+                  </a>
+
+                  <a
+                    href={STUDIO_INFO.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3.5 text-sm text-[#1C1B19] hover:text-[#8C6B37] transition-colors"
+                  >
+                    <span className="w-10 h-10 rounded-md bg-[#FAF8F4] border border-[#E2DAC9] flex items-center justify-center shrink-0">
+                      <ExternalLink className="w-4 h-4 text-[#8C6B37]" />
+                    </span>
+                    <div>
+                      <p className="text-xs text-[#57534E]">Google Maps</p>
+                      <p className="font-medium">{tLoc.openMaps}</p>
+                    </div>
+                  </a>
                 </div>
               </div>
 
               <div className="lg:col-span-7">
                 <div className="bg-[#FAF8F4] border border-[#E2DAC9] rounded-xl p-6 sm:p-10 shadow-[0_12px_36px_rgba(28,27,25,0.05)]">
                   {submitted ? (
-                    <div className="py-8 text-center space-y-5">
+                    <div className="py-6 text-center space-y-5">
                       <div className="w-14 h-14 mx-auto rounded-full bg-[#EFE9DC] border border-[#C8A870] flex items-center justify-center text-[#8C6B37]">
                         <CheckCircle2 className="w-7 h-7" />
                       </div>
@@ -199,7 +223,7 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
                       <p className="text-sm sm:text-base text-[#57534E] max-w-md mx-auto leading-relaxed">
                         {tContact.form.successBody}
                       </p>
-                      <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
+                      <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                         <a
                           href={buildInquiryWhatsAppHref()}
                           target="_blank"
@@ -209,22 +233,24 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
                           <MessageCircle className="w-4 h-4" />
                           <span>{tContact.form.whatsappBtn}</span>
                         </a>
+                        <a
+                          href={STUDIO_INFO.phoneHref}
+                          className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium border border-[#D5CCB9] text-[#1C1B19] rounded-md hover:border-[#8C6B37] hover:bg-[#F3EFE7] transition-colors"
+                        >
+                          <Phone className="w-4 h-4 text-[#8C6B37]" />
+                          <span>{tContact.form.callBtn}</span>
+                        </a>
                         <button
                           type="button"
-                          onClick={() => {
-                            setSubmitted(false);
-                            setName('');
-                            setPhone('');
-                            setEmail('');
-                            setArea('');
-                            setMessage('');
-                            setErrors({});
-                          }}
-                          className="px-5 py-3 text-sm font-medium border border-[#D5CCB9] text-[#1C1B19] rounded-md hover:bg-[#F3EFE7] transition-colors cursor-pointer"
+                          onClick={() => setSubmitted(false)}
+                          className="px-5 py-3 text-sm font-medium border border-[#D5CCB9] text-[#57534E] rounded-md hover:text-[#1C1B19] hover:bg-[#F3EFE7] transition-colors cursor-pointer"
                         >
                           {tContact.form.sendAnother}
                         </button>
                       </div>
+                      <p className="text-xs text-[#57534E] max-w-md mx-auto pt-2 leading-relaxed">
+                        {tContact.form.backendNote}
+                      </p>
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -311,21 +337,21 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
 
                         <div>
                           <label
-                            htmlFor="inquiry-space"
+                            htmlFor="inquiry-service"
                             className="block text-xs font-medium text-[#2B2925] mb-1.5"
                           >
-                            {tContact.form.spaceTypeLabel}
+                            {tContact.form.serviceLabel}
                           </label>
                           <select
-                            id="inquiry-space"
-                            value={spaceType}
-                            onChange={(e) => setSpaceType(e.target.value)}
+                            id="inquiry-service"
+                            value={serviceRequired}
+                            onChange={(e) => setServiceRequired(e.target.value)}
                             className={inputBase}
                           >
-                            {!tContact.form.spaceOptions.includes(spaceType) && (
-                              <option value={spaceType}>{spaceType}</option>
+                            {!tContact.form.serviceOptions.includes(serviceRequired) && (
+                              <option value={serviceRequired}>{serviceRequired}</option>
                             )}
-                            {tContact.form.spaceOptions.map((opt) => (
+                            {tContact.form.serviceOptions.map((opt) => (
                               <option key={opt} value={opt}>
                                 {opt}
                               </option>
@@ -336,43 +362,26 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
 
                       <div>
                         <label
-                          htmlFor="inquiry-area"
+                          htmlFor="inquiry-details"
                           className="block text-xs font-medium text-[#2B2925] mb-1.5"
                         >
-                          {tContact.form.areaLabel}
-                        </label>
-                        <input
-                          id="inquiry-area"
-                          type="text"
-                          value={area}
-                          onChange={(e) => setArea(e.target.value)}
-                          placeholder={tContact.form.areaPlaceholder}
-                          className={inputBase}
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="inquiry-message"
-                          className="block text-xs font-medium text-[#2B2925] mb-1.5"
-                        >
-                          {tContact.form.messageLabel} *
+                          {tContact.form.detailsLabel} *
                         </label>
                         <textarea
-                          id="inquiry-message"
+                          id="inquiry-details"
                           rows={4}
-                          value={message}
+                          value={details}
                           onChange={(e) => {
-                            setMessage(e.target.value);
-                            if (errors.message) setErrors((p) => ({ ...p, message: '' }));
+                            setDetails(e.target.value);
+                            if (errors.details) setErrors((p) => ({ ...p, details: '' }));
                           }}
-                          placeholder={tContact.form.messagePlaceholder}
+                          placeholder={tContact.form.detailsPlaceholder}
                           className={inputBase}
-                          aria-invalid={Boolean(errors.message)}
+                          aria-invalid={Boolean(errors.details)}
                         />
-                        {errors.message && (
+                        {errors.details && (
                           <p className="mt-1.5 text-xs text-[#9F2D2D]" role="alert">
-                            {errors.message}
+                            {errors.details}
                           </p>
                         )}
                       </div>
@@ -395,6 +404,14 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
                           <MessageCircle className="w-4 h-4 text-[#8C6B37]" />
                           <span>{tContact.form.whatsappBtn}</span>
                         </a>
+
+                        <a
+                          href={STUDIO_INFO.phoneHref}
+                          className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-medium border border-[#D5CCB9] text-[#1C1B19] rounded-md hover:border-[#8C6B37] hover:bg-[#F3EFE7] transition-all whitespace-nowrap"
+                        >
+                          <Phone className="w-4 h-4 text-[#8C6B37]" />
+                          <span>{tContact.form.callBtn}</span>
+                        </a>
                       </div>
                     </form>
                   )}
@@ -407,7 +424,7 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
 
       <SectionDivider variant="stepped" surface="alabaster" />
 
-      {/* 15. Google Maps Location & Business Hours */}
+      {/* 15. Google Maps Location */}
       <section id="location" className="py-20 sm:py-28 bg-[#FAF8F4]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <RevealBlock>
@@ -427,7 +444,7 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
               {/* Interactive Google Map (viewport-lazy loaded) */}
               <div
                 ref={mapContainerRef}
-                className="lg:col-span-7 h-[340px] sm:h-[430px] rounded-xl overflow-hidden border border-[#E2DAC9] bg-[#EFE9DC]"
+                className="lg:col-span-7 h-[340px] sm:h-[420px] rounded-xl overflow-hidden border border-[#E2DAC9] bg-[#EFE9DC]"
               >
                 {mapsApiKey ? (
                   shouldLoadMap ? (
@@ -458,7 +475,7 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
                       {tLoc.mapFallbackNote}
                     </p>
                     <a
-                      href={STUDIO_INFO.googleMapsSearchUrl}
+                      href={STUDIO_INFO.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium bg-[#1C1B19] text-[#FAF8F4] rounded-md hover:bg-[#8C6B37] transition-colors"
@@ -470,61 +487,44 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
                 )}
               </div>
 
-              {/* Studio Address & Hours Card */}
+              {/* Verified Workshop Address & Direct Actions Card */}
               <div className="lg:col-span-5 bg-[#F3EFE7] border border-[#E2DAC9] rounded-xl p-6 sm:p-8 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#DDD4C2] mb-5">
-                    <div className="flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-[#8C6B37]" />
-                      <h3 className="font-display text-xl font-normal text-[#1C1B19]">
-                        {tLoc.hoursTitle}
-                      </h3>
-                    </div>
-                    <span
-                      className={`text-xs font-medium ${
-                        isOpen ? 'text-[#2D6A4F]' : 'text-[#7C4D2B]'
-                      }`}
-                    >
-                      {isOpen ? tLoc.openNow : tLoc.closedNow}
-                    </span>
+                <div className="space-y-6">
+                  <div>
+                    <p className="text-xs font-medium tracking-[0.06em] text-[#8C6B37] mb-2">
+                      {tLoc.addressTitle}
+                    </p>
+                    <h3 className="font-display text-2xl font-normal text-[#1C1B19] mb-2">
+                      {STUDIO_INFO.name}
+                    </h3>
+                    <p className="text-sm text-[#2B2925] leading-relaxed">
+                      {STUDIO_INFO.address.full}
+                    </p>
                   </div>
 
-                  <dl className="space-y-2.5 text-sm mb-6">
-                    {STUDIO_INFO.hours.map((row, idx) => {
-                      const isToday = idx === dayIndex;
-                      const hoursText = row.closed
-                        ? tLoc.closedLabel
-                        : idx === 5
-                        ? tLoc.satHours
-                        : tLoc.monFriHours;
+                  <div className="pt-5 border-t border-[#DDD4C2]">
+                    <p className="text-xs text-[#57534E] mb-1.5">{tLoc.contactTitle}</p>
+                    <a
+                      href={STUDIO_INFO.phoneHref}
+                      className="text-base font-medium text-[#1C1B19] hover:text-[#8C6B37] transition-colors tabular-nums"
+                    >
+                      {STUDIO_INFO.phoneDisplay}
+                    </a>
+                  </div>
 
-                      return (
-                        <div
-                          key={row.id}
-                          className={`flex items-center justify-between py-1 ${
-                            isToday
-                              ? 'font-semibold text-[#1C1B19]'
-                              : 'text-[#57534E]'
-                          }`}
-                        >
-                          <dt>{tLoc.days[idx]}</dt>
-                          <dd className="tabular-nums">{hoursText}</dd>
-                        </div>
-                      );
-                    })}
-                  </dl>
-
-                  <div className="pt-4 border-t border-[#DDD4C2]">
-                    <p className="text-xs text-[#57534E] mb-1">{tLoc.addressTitle}</p>
-                    <p className="text-sm text-[#1C1B19] leading-relaxed">
-                      {STUDIO_INFO.address.full}
+                  <div className="pt-5 border-t border-[#DDD4C2]">
+                    <p className="text-xs font-medium text-[#1C1B19] mb-1.5">
+                      {tLoc.visitNoteTitle}
+                    </p>
+                    <p className="text-sm text-[#57534E] leading-relaxed">
+                      {tLoc.visitNote}
                     </p>
                   </div>
                 </div>
 
                 <div className="pt-6 mt-6 border-t border-[#DDD4C2] flex flex-wrap gap-3">
                   <a
-                    href={STUDIO_INFO.googleMapsSearchUrl}
+                    href={STUDIO_INFO.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-medium bg-[#1C1B19] text-[#FAF8F4] rounded-md hover:bg-[#8C6B37] transition-colors whitespace-nowrap"

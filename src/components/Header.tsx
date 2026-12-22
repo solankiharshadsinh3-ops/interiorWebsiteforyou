@@ -89,10 +89,14 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
   };
 
   const serviceDropdownItems = [
-    { num: '01', href: '#service-residential', label: t.nav.residential },
-    { num: '02', href: '#service-kitchen', label: t.nav.kitchen },
-    { num: '03', href: '#service-bedroom-living', label: t.nav.bedroomLiving },
-    { num: '04', href: '#service-commercial', label: t.nav.commercial },
+    { num: '01', href: '#service-cnc-mdf', label: t.nav.serviceItems[0] },
+    { num: '02', href: '#service-hdhmr', label: t.nav.serviceItems[1] },
+    { num: '03', href: '#service-wood-carving', label: t.nav.serviceItems[2] },
+    { num: '04', href: '#service-wall-panels', label: t.nav.serviceItems[3] },
+    { num: '05', href: '#service-laser-cutting', label: t.nav.serviceItems[4] },
+    { num: '06', href: '#service-wooden-jali', label: t.nav.serviceItems[5] },
+    { num: '07', href: '#service-architectural-woodwork', label: t.nav.serviceItems[6] },
+    { num: '08', href: '#service-interior-woodwork', label: t.nav.serviceItems[7] },
   ];
 
   return (
@@ -104,7 +108,7 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
       }`}
     >
       <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
-        {/* Zone 1: Bespoke Architectural Brand Lockup */}
+        {/* Zone 1: Bespoke Architectural Woodcraft Monogram & Wordmark */}
         <a
           href="#hero"
           className={`inline-flex items-center gap-2.5 sm:gap-3 whitespace-nowrap min-w-0 transition-colors ${
@@ -112,8 +116,8 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
           }`}
         >
           <svg
-            width="26"
-            height="26"
+            width="28"
+            height="28"
             viewBox="0 0 28 28"
             fill="none"
             aria-hidden="true"
@@ -129,14 +133,15 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
               strokeWidth="1.25"
             />
             <path
-              d="M8.5 8V20M8.5 14L14.5 8M10.5 12L15 20M16.5 8V20M16.5 14L21 8M18 12.5L21.5 20"
+              d="M5.5 9L7.75 19L10.25 11.5L12.75 19L15 9M17.5 9H19.75C21.8 9 23 10.6 23 14C23 17.4 21.8 19 19.75 19H17.5V9Z"
               stroke={scrolled ? '#1C1B19' : '#FAF8F4'}
               strokeWidth="1.25"
               strokeLinecap="square"
+              strokeLinejoin="miter"
             />
           </svg>
           <span className="font-display text-[15px] sm:text-xl lg:text-[22px] font-medium tracking-[0.06em] sm:tracking-[0.12em] truncate">
-            KK DESIGN STUDIO
+            WOODCAST DESIGN
           </span>
         </a>
 
@@ -274,18 +279,19 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
       {mobileMenuOpen && (
         <div className="lg:hidden bg-[#FAF8F4] border-t border-[#DDD4C2] shadow-[0_16px_40px_rgba(28,27,25,0.14)] px-5 py-5 space-y-4">
           <div className="divide-y divide-[#EAE3D5]">
-            {[
+            {([
               { href: '#about', label: t.nav.about },
               { href: '#services', label: t.nav.services },
-              { href: '#service-residential', label: `01 · ${t.nav.residential}`, sub: true },
-              { href: '#service-kitchen', label: `02 · ${t.nav.kitchen}`, sub: true },
-              { href: '#service-bedroom-living', label: `03 · ${t.nav.bedroomLiving}`, sub: true },
-              { href: '#service-commercial', label: `04 · ${t.nav.commercial}`, sub: true },
+              ...serviceDropdownItems.map((item) => ({
+                href: item.href,
+                label: `${item.num} · ${item.label}`,
+                sub: true,
+              })),
               { href: '#portfolio', label: t.nav.portfolio },
               { href: '#transformations', label: t.nav.transformations },
               { href: '#process', label: t.nav.process },
               { href: '#contact', label: t.nav.contact },
-            ].map((item) => (
+            ] as { href: string; label: string; sub?: boolean }[]).map((item) => (
               <a
                 key={item.href}
                 href={item.href}

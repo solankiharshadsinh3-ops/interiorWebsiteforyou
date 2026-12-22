@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUp, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUp, ExternalLink, Instagram, MessageCircle, Phone } from 'lucide-react';
 import type { Language } from '../types';
 import { STUDIO_INFO, buildWhatsAppUrl } from '../data/business';
 import { TRANSLATIONS } from '../data/translations';
@@ -13,7 +13,6 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ language, onLanguageChange }) => {
   const tNav = TRANSLATIONS[language].nav;
   const tFooter = TRANSLATIONS[language].footer;
-  const tLoc = TRANSLATIONS[language].location;
 
   return (
     <footer className="bg-[#1C1B19] text-[#EDE8DF]">
@@ -27,7 +26,7 @@ export const Footer: React.FC<FooterProps> = ({ language, onLanguageChange }) =>
               href="#hero"
               className="font-display text-2xl font-normal tracking-[0.06em] text-white inline-block"
             >
-              KK DESIGN STUDIO
+              WOODCAST DESIGN
             </a>
             <p className="text-sm text-[#B8B0A3] leading-relaxed max-w-sm">
               {tFooter.tagline}
@@ -89,23 +88,28 @@ export const Footer: React.FC<FooterProps> = ({ language, onLanguageChange }) =>
             </p>
             <ul className="space-y-2.5 text-sm text-[#D5CCB9]">
               <li>
-                <a href="#service-residential" className="hover:text-white transition-colors">
-                  {tNav.residential}
+                <a href="#service-cnc-mdf" className="hover:text-white transition-colors">
+                  {tNav.serviceItems[0]}
                 </a>
               </li>
               <li>
-                <a href="#service-kitchen" className="hover:text-white transition-colors">
-                  {tNav.kitchen}
+                <a href="#service-hdhmr" className="hover:text-white transition-colors">
+                  {tNav.serviceItems[1]}
                 </a>
               </li>
               <li>
-                <a href="#service-bedroom-living" className="hover:text-white transition-colors">
-                  {tNav.bedroomLiving}
+                <a href="#service-wood-carving" className="hover:text-white transition-colors">
+                  {tNav.serviceItems[2]}
                 </a>
               </li>
               <li>
-                <a href="#service-commercial" className="hover:text-white transition-colors">
-                  {tNav.commercial}
+                <a href="#service-wall-panels" className="hover:text-white transition-colors">
+                  {tNav.serviceItems[3]}
+                </a>
+              </li>
+              <li>
+                <a href="#service-wooden-jali" className="hover:text-white transition-colors">
+                  {tNav.serviceItems[5]}
                 </a>
               </li>
             </ul>
@@ -118,17 +122,32 @@ export const Footer: React.FC<FooterProps> = ({ language, onLanguageChange }) =>
             <p className="text-sm text-[#D5CCB9] leading-relaxed">
               {STUDIO_INFO.address.full}
             </p>
-            <div className="space-y-1.5 pt-1 text-sm">
+            <div className="space-y-2 pt-1 text-sm">
               <a
                 href={STUDIO_INFO.phoneHref}
-                className="inline-flex items-center gap-2 text-white hover:text-[#C8A870] transition-colors tabular-nums"
+                className="flex items-center gap-2 text-white hover:text-[#C8A870] transition-colors tabular-nums"
               >
                 <Phone className="w-3.5 h-3.5 text-[#C8A870]" />
                 <span>{STUDIO_INFO.phoneDisplay}</span>
               </a>
-              <p className="text-xs text-[#A8A095] tabular-nums">
-                Mon–Fri: {tLoc.monFriHours} · Sat: {tLoc.satHours}
-              </p>
+              <a
+                href={STUDIO_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-[#D5CCB9] hover:text-white transition-colors text-xs"
+              >
+                <Instagram className="w-3.5 h-3.5 text-[#C8A870]" />
+                <span>{tFooter.followInstagram}</span>
+              </a>
+              <a
+                href={STUDIO_INFO.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-[#D5CCB9] hover:text-white transition-colors text-xs"
+              >
+                <ExternalLink className="w-3.5 h-3.5 text-[#C8A870]" />
+                <span>{tFooter.openMaps}</span>
+              </a>
             </div>
           </div>
         </div>
@@ -137,7 +156,7 @@ export const Footer: React.FC<FooterProps> = ({ language, onLanguageChange }) =>
           <p className="tabular-nums">
             © {new Date().getFullYear()} {STUDIO_INFO.name}. {tFooter.rights}
           </p>
-          <p>Motera, Ahmedabad · Gujarat, India</p>
+          <p>Bhuvaladi, Ahmedabad · Gujarat, India</p>
         </div>
       </div>
     </footer>
@@ -171,6 +190,7 @@ export const FloatingActions: React.FC<{ language: Language }> = ({ language }) 
         </button>
       )}
 
+      {/* Preserved bottom-left floating WhatsApp button */}
       <a
         href={buildWhatsAppUrl(tFloat.whatsappPrefill)}
         target="_blank"

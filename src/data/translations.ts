@@ -10,10 +10,7 @@ export interface TranslationBundle {
     contact: string;
     bookConsultation: string;
     allServices: string;
-    residential: string;
-    kitchen: string;
-    bedroomLiving: string;
-    commercial: string;
+    serviceItems: string[];
   };
   hero: {
     locationLine: string;
@@ -38,10 +35,7 @@ export interface TranslationBundle {
     exploreCta: string;
   };
   dedicatedSections: {
-    residentialTag: string;
-    kitchenTag: string;
-    bedroomTag: string;
-    commercialTag: string;
+    tags: string[];
     inquireService: string;
     keyFocus: string;
   };
@@ -49,12 +43,14 @@ export interface TranslationBundle {
     kicker: string;
     title: string;
     subtitle: string;
+    placeholderNote: string;
     filters: {
       all: string;
-      residential: string;
-      kitchen: string;
-      bedroomLiving: string;
-      commercial: string;
+      cncCutting: string;
+      mdfDesigns: string;
+      woodCarving: string;
+      decorativePanels: string;
+      interiorWoodwork: string;
     };
     viewDetails: string;
     closeLightbox: string;
@@ -90,11 +86,21 @@ export interface TranslationBundle {
   reviews: {
     kicker: string;
     title: string;
-    ratingLabel: string;
+    businessCategory: string;
     reviewCountLabel: string;
-    verifiedNote: string;
-    shareFeedbackCta: string;
+    addressLabel: string;
+    phoneLabel: string;
+    callNowCta: string;
+    directionsCta: string;
+    viewProfileCta: string;
     disclaimer: string;
+  };
+  instagram: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    cta: string;
+    previewNote: string;
   };
   faq: {
     kicker: string;
@@ -112,22 +118,22 @@ export interface TranslationBundle {
       phonePlaceholder: string;
       emailLabel: string;
       emailPlaceholder: string;
-      spaceTypeLabel: string;
-      spaceOptions: string[];
-      areaLabel: string;
-      areaPlaceholder: string;
-      messageLabel: string;
-      messagePlaceholder: string;
+      serviceLabel: string;
+      serviceOptions: string[];
+      detailsLabel: string;
+      detailsPlaceholder: string;
       submitBtn: string;
       whatsappBtn: string;
+      callBtn: string;
       successTitle: string;
       successBody: string;
+      backendNote: string;
       sendAnother: string;
       errors: {
         nameRequired: string;
         phoneInvalid: string;
         emailInvalid: string;
-        messageRequired: string;
+        detailsRequired: string;
       };
     };
   };
@@ -135,16 +141,13 @@ export interface TranslationBundle {
     kicker: string;
     title: string;
     addressTitle: string;
-    hoursTitle: string;
-    openNow: string;
-    closedNow: string;
+    contactTitle: string;
+    visitNoteTitle: string;
+    visitNote: string;
     callNow: string;
     whatsappChat: string;
     openMaps: string;
-    days: string[];
-    monFriHours: string;
-    satHours: string;
-    closedLabel: string;
+    instagramLink: string;
     mapFallbackNote: string;
   };
   footer: {
@@ -153,6 +156,8 @@ export interface TranslationBundle {
     servicesTitle: string;
     studioTitle: string;
     rights: string;
+    openMaps: string;
+    followInstagram: string;
   };
   floating: {
     whatsappTooltip: string;
@@ -166,255 +171,299 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     nav: {
       about: 'About',
       services: 'Services',
-      portfolio: 'Portfolio',
+      portfolio: 'Gallery',
       transformations: 'Before & After',
       process: 'Process',
       contact: 'Contact',
-      bookConsultation: 'Book Consultation',
-      allServices: 'All Design Services',
-      residential: 'Residential Interiors',
-      kitchen: 'Modular Kitchens',
-      bedroomLiving: 'Bedroom & Living Room',
-      commercial: 'Office & Commercial',
+      bookConsultation: 'Get in Touch',
+      allServices: 'All Woodworking Services',
+      serviceItems: [
+        'CNC MDF Cutting',
+        'HDHMR CNC Cutting',
+        'CNC Wood Carving',
+        'Decorative Wooden Wall Panels',
+        'Laser Cutting Designs',
+        'Custom Wooden Jali Designs',
+        'Architectural Woodwork',
+        'Custom Interior Woodwork',
+      ],
     },
     hero: {
-      locationLine: 'Motera, Ahmedabad · 5.0 ★ Google Rating',
-      headline: 'Architectural Calm, Tailored for Modern Living',
+      locationLine: 'Bhuvaladi, Ahmedabad · 5.0 ★ (177 Google Reviews)',
+      headline: 'Crafting Designs. Shaping Spaces.',
       subheadline:
-        'KK Design Studio shapes warm, timeless residential and commercial interiors in Motera, Ahmedabad — uniting spatial clarity, tactile materials, and thoughtful craftsmanship.',
-      primaryCta: 'Schedule a Studio Consultation',
-      secondaryCta: 'Explore Transformations',
+        'Precision craftsmanship, creative woodwork and innovative design solutions that bring architectural ideas to life.',
+      primaryCta: 'EXPLORE OUR WORK',
+      secondaryCta: 'GET IN TOUCH',
       scrollLabel: 'Scroll to explore',
     },
     about: {
-      kicker: 'About KK Design Studio',
-      title: 'Spaces Grounded in Proportion, Light, and Quiet Luxury',
-      lead: 'Located in Motera, Ahmedabad, KK Design Studio approaches every interior as an enduring composition of natural light, functional flow, and curated finishes.',
-      body: 'Rather than forcing fleeting trends onto a floor plan, we listen to how you live, cook, rest, and work. From bare-shell apartments and modular kitchens to serene bedrooms and executive workspaces, each detail is planned with clear drawings, transparent material palettes, and dedicated studio guidance.',
+      kicker: 'About Woodcast Design',
+      title: 'Where Creativity Meets Craftsmanship.',
+      lead: 'Woodcast Design brings creativity, precision and thoughtful craftsmanship together to create distinctive wooden design solutions and architectural details.',
+      body: 'Based in Satya Industrial Park-2, Bhuvaladi, Ahmedabad, we focus on clean geometry, refined proportions, and customized CNC and decorative woodworking tailored to modern residential and commercial interiors.',
       pillars: [
-        { label: 'Studio Location', value: 'Motera, Ahmedabad' },
-        { label: 'Google Rating', value: '5.0 Stars (1 Review)' },
-        { label: 'Design Scope', value: 'Residential & Commercial' },
-        { label: 'Studio Hours', value: 'Mon–Sat · By Visit or Call' },
+        { label: 'Category', value: 'Interior Designer' },
+        { label: 'Location', value: 'Bhuvaladi, Ahmedabad' },
+        { label: 'Google Rating', value: '5.0 / 5 (177 Reviews)' },
+        { label: 'Specialization', value: 'CNC & Woodwork' },
       ],
     },
     servicesOverview: {
-      kicker: 'Design Capabilities',
-      title: 'Tailored Interior Design Services',
+      kicker: 'Our Capabilities',
+      title: 'CNC Woodworking & Design Services',
       subtitle:
-        'Structured around clarity at every step — from initial layout planning to material specification and styling.',
-      editableNote: 'Customizable service scope tailored to your site requirements and budget.',
-      exploreCta: 'View Details',
+        'Thoughtfully structured woodwork offerings spanning precision sheet cutting, intricate carving, decorative wall panels, and custom architectural details.',
+      editableNote: 'Service scope is customizable to your project drawings, material preferences, and site dimensions.',
+      exploreCta: 'Spotlight',
     },
     dedicatedSections: {
-      residentialTag: '01 · Residential Interior Design',
-      kitchenTag: '02 · Modular Kitchen Design',
-      bedroomTag: '03 · Bedroom & Living Room Interiors',
-      commercialTag: '04 · Office & Commercial Interiors',
-      inquireService: 'Discuss This Space',
-      keyFocus: 'Key Design Focus',
+      tags: [
+        '01 · CNC MDF Cutting',
+        '03 · CNC Wood Carving',
+        '04 · Decorative Wooden Wall Panels',
+        '06 · Custom Wooden Jali Designs',
+      ],
+      inquireService: 'Inquire About This Service',
+      keyFocus: 'Key Craft Focus',
     },
     portfolio: {
-      kicker: 'Curated Concept Gallery',
-      title: 'Selected Interior Concepts',
+      kicker: 'Design Gallery',
+      title: 'Our Craftsmanship. Your Inspiration.',
       subtitle:
-        'Explore our architectural moodboards and spatial concepts across living rooms, modular kitchens, master suites, and executive offices.',
+        'Browse visual concepts across CNC cutting, MDF designs, 3D wood carving, decorative wall panels, and custom interior woodwork.',
+      placeholderNote:
+        'Reference visual concepts are shown as editable placeholders and do not represent verified completed Woodcast Design installations. Follow our Instagram for current studio updates.',
       filters: {
-        all: 'All Spaces',
-        residential: 'Residential',
-        kitchen: 'Modular Kitchens',
-        bedroomLiving: 'Bedroom & Living',
-        commercial: 'Commercial',
+        all: 'All Designs',
+        cncCutting: 'CNC Cutting',
+        mdfDesigns: 'MDF Designs',
+        woodCarving: 'Wood Carving',
+        decorativePanels: 'Decorative Panels',
+        interiorWoodwork: 'Interior Woodwork',
       },
       viewDetails: 'Inspect Concept',
       closeLightbox: 'Close viewer',
-      inquireStyle: 'Inquire About This Style',
+      inquireStyle: 'Ask About This Design',
       previous: 'Previous',
       next: 'Next',
     },
     beforeAfter: {
       kicker: 'Interactive Transformation Showcase',
-      title: 'From Raw Structure to Refined Living',
+      title: 'From Raw Board to Refined Architecture',
       subtitle:
-        'Drag the divider across each project concept to compare the starting structural canvas with the finished interior vision.',
+        'Drag the divider to compare starting framing or CAD pattern drafts against finished decorative panel and wood carving concepts.',
       beforeLabel: 'Before',
       afterLabel: 'After',
       dragHint: 'Drag slider or use arrow keys',
       sliderView: 'Interactive Slider',
       splitView: 'Side-by-Side',
-      draftBadge: 'Architectural Shell & Elevation Grid',
-      draftCaption: 'Pre-finishing structural envelope & MEP alignment reference',
-      highlightsTitle: 'Transformation Elements',
-      inquireTransform: 'Plan a Renovation Like This',
+      draftBadge: 'CAD Pattern & Elevation Draft',
+      draftCaption: 'Pre-machining vector grid & routing depth layout reference',
+      highlightsTitle: 'Craft Highlights',
+      inquireTransform: 'Discuss a Custom Wall',
     },
     whyChoose: {
-      kicker: 'The KK Approach',
-      title: 'Why Homeowners & Businesses Choose Us',
+      kicker: 'Why Woodcast Design',
+      title: 'Built on Precision, Creativity & Care',
       items: [
         {
           number: '01',
-          title: 'Clarity Before Execution',
+          title: 'Precision Craftsmanship',
           description:
-            'Detailed spatial layouts, elevation references, and finish boards help you visualize every corner before work begins.',
+            'Carefully calibrated CNC routing and clean edge detailing across MDF, HDHMR, and wooden panels.',
         },
         {
           number: '02',
-          title: 'Honest Material Curation',
+          title: 'Creative Design Solutions',
           description:
-            'Balanced palettes of natural stone, warm timber veneers, matte laminates, and brushed metals selected for durability in Ahmedabad’s climate.',
+            'Balanced geometric motifs, contemporary fluted profiles, and adaptable screen designs for diverse spaces.',
         },
         {
           number: '03',
-          title: 'Space-Smart Ergonomics',
+          title: 'Attention to Detail',
           description:
-            'Every wardrobe, modular kitchen cabinet, and seating arrangement is proportioned for effortless daily movement and storage.',
+            'Thoughtful spacing, groove depth, border margins, and proportional alignment on every panel.',
         },
         {
           number: '04',
-          title: 'Accessible Motera Studio',
+          title: 'Modern Design Concepts',
           description:
-            'Conveniently located behind Decathlon in Motera, making in-person material reviews and site coordination seamless across Ahmedabad.',
+            'Clean architectural forms designed to pair effortlessly with warm lighting, veneers, laminates, and stone.',
+        },
+        {
+          number: '05',
+          title: 'Customized Woodwork',
+          description:
+            'Made-to-measure patterns and panel compositions scaled specifically to your wall, door, or partition dimensions.',
+        },
+        {
+          number: '06',
+          title: 'Quality-Focused Approach',
+          description:
+            'Consistent preparation and structured review at each step from initial drawing approval to final finish.',
         },
       ],
     },
     process: {
-      kicker: 'How We Work',
-      title: 'A Structured Five-Stage Design Process',
-      subtitle: 'Predictable milestones designed to keep your project calm, transparent, and well-coordinated.',
+      kicker: 'Our Design Process',
+      title: 'Six Clear Steps From Idea to Woodwork',
+      subtitle:
+        'A transparent workflow ensuring every cut, groove, and finish aligns with your design vision.',
       steps: [
         {
           number: '01',
-          title: 'Discovery & Site Measurement',
-          description: 'Understand your lifestyle, spatial needs, and timeline during a studio meet or site visit.',
+          title: 'Understanding Requirements',
+          description: 'Discuss your space, dimensions, design direction, and functional expectations.',
         },
         {
           number: '02',
-          title: 'Concept & Space Planning',
-          description: 'Develop functional furniture layouts, circulation paths, and cohesive 3D visual directions.',
+          title: 'Design Concept & Planning',
+          description: 'Explore suitable pattern styles, panel proportions, and architectural placement.',
         },
         {
           number: '03',
-          title: 'Materials, Lighting & Drawings',
-          description: 'Curate stone, laminates, fabrics, hardware, and technical electrical/ceiling working drawings.',
+          title: 'Design Development',
+          description: 'Refine CAD drawings, repeat scales, borders, and machining toolpath layouts.',
         },
         {
           number: '04',
-          title: 'Craftsmanship & Site Coordination',
-          description: 'Coordinate carpentry, modular installation, surface finishes, and lighting alignment.',
+          title: 'Material & Detail Selection',
+          description: 'Select appropriate MDF, HDHMR, thickness, carving depth, and finish readiness.',
         },
         {
           number: '05',
-          title: 'Styling & Final Walkthrough',
-          description: 'Inspect finishing details, place soft furnishings, and hand over a ready-to-live space.',
+          title: 'CNC Cutting & Craftsmanship',
+          description: 'Execute precision cutting, carving, routing, and careful edge inspection.',
+        },
+        {
+          number: '06',
+          title: 'Final Finishing & Delivery',
+          description: 'Complete quality checks, protective handling, and readiness for site installation.',
         },
       ],
     },
     reviews: {
-      kicker: 'Client Trust',
-      title: 'Rated 5.0 Stars on Google',
-      ratingLabel: '5.0 out of 5.0',
-      reviewCountLabel: 'Based on 1 Google Review',
-      verifiedNote:
-        'We publish only verified ratings and real client feedback. Client testimonials and completed project photographs are added directly as projects conclude.',
-      shareFeedbackCta: 'Book Your Consultation',
-      disclaimer: 'Verified studio rating · Motera, Ahmedabad',
+      kicker: 'Google Business Profile',
+      title: 'Trusted by 177 Reviewers on Google',
+      businessCategory: 'Interior Designer',
+      reviewCountLabel: '177 Google Reviews',
+      addressLabel: 'Business Address',
+      phoneLabel: 'Contact Number',
+      callNowCta: 'Call Now',
+      directionsCta: 'Get Directions',
+      viewProfileCta: 'View Google Business Profile',
+      disclaimer: 'Verified rating count provided for WOODCAST DESIGN · No fabricated testimonials displayed.',
+    },
+    instagram: {
+      kicker: 'Instagram · @woodcast_design',
+      title: 'Explore Our Creative World.',
+      subtitle:
+        'Discover woodworking details, CNC patterns, decorative panels, and fresh design inspiration on our official Instagram profile.',
+      cta: 'FOLLOW US ON INSTAGRAM',
+      previewNote:
+        'Preview tiles above use curated placeholder visuals until live Instagram media is connected. Tap below to view @woodcast_design directly.',
     },
     faq: {
       kicker: 'Frequently Asked Questions',
-      title: 'Answers Before You Begin',
+      title: 'Helpful Answers Before You Start',
       items: [
         {
-          question: 'How do I book an initial consultation with KK Design Studio?',
+          question: 'What CNC woodworking services can I inquire about at Woodcast Design?',
           answer:
-            'You can submit the project inquiry form below, call us directly at +91 95588 07736, or message us on WhatsApp to schedule a meeting at our Motera studio or your project site.',
+            'You can inquire about CNC MDF cutting, HDHMR CNC cutting, 2D/3D CNC wood carving, decorative wooden wall panels, laser cutting designs, custom wooden jali partitions, architectural woodwork, and custom interior woodwork.',
         },
         {
-          question: 'Which areas of Ahmedabad do you serve?',
+          question: 'Where is Woodcast Design located in Ahmedabad?',
           answer:
-            'Our studio is based in Motera, Ahmedabad (behind Decathlon, opposite Manilal Party Plot), and we welcome residential and commercial inquiries across Ahmedabad and Gandhinagar.',
+            'Our workshop and business location is Satya Industrial Park-2, E-93, Bhuvaladi, Ahmedabad, Gujarat 382430, India.',
         },
         {
-          question: 'Do you design both modular kitchens and complete home interiors?',
+          question: 'Can designs be customized to exact wall or door measurements?',
           answer:
-            'Yes. You can engage us for a focused space such as a modular kitchen, master bedroom, or living room, or for a complete residential or commercial interior design scope.',
+            'Yes. Share your site measurements, sketches, or reference ideas and we can tailor panel patterns, border margins, groove spacing, and thicknesses accordingly.',
         },
         {
-          question: 'What are your studio visiting hours?',
+          question: 'How do I get in touch or visit Woodcast Design?',
           answer:
-            'We are open Monday to Friday from 9:00 AM to 7:00 PM, and Saturday from 9:00 AM to 3:00 PM. We are closed on Sundays.',
+            'Call us directly at 093758 07378, start a WhatsApp chat, or open our Google Maps location to plan your visit and confirm timing beforehand.',
         },
         {
-          question: 'Can I preview materials and layouts before site work starts?',
+          question: 'Where can I see updates and woodwork ideas from Woodcast Design?',
           answer:
-            'Yes. Our design process includes space planning, 3D visual concepts, and hands-on material and finish selection so you feel confident in every decision beforehand.',
+            'Follow us on Instagram at @woodcast_design or check our Google Business Profile for our latest location details and 5.0-star rating across 177 reviews.',
         },
       ],
     },
     contact: {
-      kicker: 'Start Your Project',
-      title: 'Request a Design Consultation',
+      kicker: 'Start a Conversation',
+      title: "Let's Create Something Extraordinary.",
       subtitle:
-        'Share a few details about your home, kitchen, or workspace. We will respond promptly during studio hours.',
+        'Share your woodworking, CNC design, or decorative panel requirements. Use the form to prepare your inquiry and send it directly via WhatsApp or phone.',
       form: {
         nameLabel: 'Full Name',
-        namePlaceholder: 'Enter your name',
-        phoneLabel: 'Phone / WhatsApp Number',
-        phonePlaceholder: '+91 98XXX XXXXX',
-        emailLabel: 'Email Address (Optional)',
+        namePlaceholder: 'Enter your full name',
+        phoneLabel: 'Phone Number',
+        phonePlaceholder: '093758 07378',
+        emailLabel: 'Email Address',
         emailPlaceholder: 'you@example.com',
-        spaceTypeLabel: 'Project Type',
-        spaceOptions: [
-          'Complete Home Interior',
-          'Modular Kitchen Design',
-          'Bedroom & Living Room',
-          'Office / Commercial Space',
-          'Renovation & Remodeling',
+        serviceLabel: 'Service Required',
+        serviceOptions: [
+          'CNC MDF Cutting',
+          'HDHMR CNC Cutting',
+          'CNC Wood Carving',
+          'Decorative Wooden Wall Panels',
+          'Laser Cutting Designs',
+          'Custom Wooden Jali Designs',
+          'Architectural Woodwork',
+          'Custom Interior Woodwork',
         ],
-        areaLabel: 'Approximate Area / Location',
-        areaPlaceholder: 'e.g., 1,450 sq.ft · Motera, Ahmedabad',
-        messageLabel: 'Project Vision & Notes',
-        messagePlaceholder: 'Tell us about your timeline, rooms, or style preferences...',
-        submitBtn: 'Submit Inquiry',
+        detailsLabel: 'Project Details',
+        detailsPlaceholder: 'Share approximate size, board type (MDF/HDHMR), pattern idea, or timeline...',
+        submitBtn: 'Prepare Inquiry',
         whatsappBtn: 'Send via WhatsApp',
-        successTitle: 'Inquiry Received',
+        callBtn: 'Call Now',
+        successTitle: 'Inquiry Summary Ready',
         successBody:
-          'Thank you for reaching out to KK Design Studio. Our team will connect with you shortly, or you can tap below to start a direct WhatsApp chat.',
-        sendAnother: 'Submit Another Inquiry',
+          'Your project details are formatted and ready to share. Tap below to send this message directly to Woodcast Design on WhatsApp or call us now.',
+        backendNote:
+          'Note: This website does not store or automatically deliver form submissions to a server. Please send via WhatsApp or call 093758 07378 to reach us.',
+        sendAnother: 'Edit or Create Another',
         errors: {
-          nameRequired: 'Please enter your name.',
+          nameRequired: 'Please enter your full name.',
           phoneInvalid: 'Please enter a valid 10-digit phone number.',
           emailInvalid: 'Please enter a valid email address.',
-          messageRequired: 'Please share a brief note about your project.',
+          detailsRequired: 'Please share a brief note about your project details.',
         },
       },
     },
     location: {
-      kicker: 'Visit Our Studio',
-      title: 'Motera, Ahmedabad Studio & Hours',
-      addressTitle: 'Studio Address',
-      hoursTitle: 'Business Hours',
-      openNow: 'Open Now',
-      closedNow: 'Currently Closed',
-      callNow: 'Call Studio',
-      whatsappChat: 'WhatsApp Us',
+      kicker: 'Find Us in Ahmedabad',
+      title: 'Bhuvaladi Workshop & Google Maps',
+      addressTitle: 'Full Business Address',
+      contactTitle: 'Direct Contact',
+      visitNoteTitle: 'Visit & Consultation',
+      visitNote:
+        'Please call or message us on WhatsApp before visiting to confirm availability and discuss your project requirements.',
+      callNow: 'Call Now',
+      whatsappChat: 'WhatsApp',
       openMaps: 'Get Directions',
-      days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      monFriHours: '9:00 AM – 7:00 PM',
-      satHours: '9:00 AM – 3:00 PM',
-      closedLabel: 'Closed',
-      mapFallbackNote: 'Trilok Glory, 8, Opp. Manilal Party Plot, Behind Decathlon, Motera, Ahmedabad',
+      instagramLink: 'Instagram',
+      mapFallbackNote: 'Satya Industrial Park-2, E-93, Bhuvaladi, Ahmedabad, Gujarat 382430, India.',
     },
     footer: {
-      tagline: 'Thoughtful luxury interiors shaped with calm proportion, tactile finishes, and precision in Motera, Ahmedabad.',
+      tagline: 'Premium Woodworking & Design Solutions.',
       quickLinksTitle: 'Navigation',
-      servicesTitle: 'Capabilities',
-      studioTitle: 'Studio Contact',
+      servicesTitle: 'Services',
+      studioTitle: 'Contact & Location',
       rights: 'All rights reserved.',
+      openMaps: 'Open in Google Maps',
+      followInstagram: 'Follow @woodcast_design',
     },
     floating: {
-      whatsappTooltip: 'Chat on WhatsApp',
+      whatsappTooltip: 'WhatsApp Woodcast Design',
       whatsappPrefill:
-        'Hello KK Design Studio, I would like to discuss an interior design project in Ahmedabad.',
+        'Hello Woodcast Design, I would like to inquire about CNC woodworking / decorative wooden panel designs in Ahmedabad.',
       backToTop: 'Back to top',
     },
   },
@@ -422,252 +471,292 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     nav: {
       about: 'અમારા વિશે',
       services: 'સેવાઓ',
-      portfolio: 'પોર્ટફોલિયો',
+      portfolio: 'ગેલેરી',
       transformations: 'બિફોર & આફ્ટર',
       process: 'પ્રક્રિયા',
       contact: 'સંપર્ક',
-      bookConsultation: 'કન્સલ્ટેશન બુક કરો',
-      allServices: 'બધી ડિઝાઇન સેવાઓ',
-      residential: 'રેસિડેન્શિયલ ઇન્ટિરિયર',
-      kitchen: 'મોડ્યુલર કિચન',
-      bedroomLiving: 'બેડરૂમ અને લિવિંગ રૂમ',
-      commercial: 'ઓફિસ અને કોમર્શિયલ',
+      bookConsultation: 'સંપર્ક કરો',
+      allServices: 'બધી વુડવર્કિંગ સેવાઓ',
+      serviceItems: [
+        'CNC MDF કટિંગ',
+        'HDHMR CNC કટિંગ',
+        'CNC વુડ કાર્વિંગ',
+        'ડેકોરેટિવ વુડન વોલ પેનલ્સ',
+        'લેઝર કટિંગ ડિઝાઇન્સ',
+        'કસ્ટમ વુડન જાલી ડિઝાઇન્સ',
+        'આર્કિટેક્ચરલ વુડવર્ક',
+        'કસ્ટમ ઇન્ટિરિયર વુડવર્ક',
+      ],
     },
     hero: {
-      locationLine: 'મોટેરા, અમદાવાદ · 5.0 ★ ગૂગલ રેટિંગ',
-      headline: 'આધુનિક જીવનશૈલી માટે શાંત અને ભવ્ય આર્કિટેક્ચરલ ડિઝાઇન',
+      locationLine: 'ભુવલડી, અમદાવાદ · 5.0 ★ (177 ગૂગલ રિવ્યુ)',
+      headline: 'Crafting Designs. Shaping Spaces.',
       subheadline:
-        'KK Design Studio મોટેરા, અમદાવાદમાં રેસિડેન્શિયલ અને કોમર્શિયલ ઇન્ટિરિયર્સને સુંદર સ્પેસ પ્લાનિંગ, ઉચ્ચ ગુણવત્તાના મટીરીયલ્સ અને કુશળ કારીગરીથી આકાર આપે છે.',
-      primaryCta: 'સ્ટુડિયો કન્સલ્ટેશન બુક કરો',
-      secondaryCta: 'ટ્રાન્સફોર્મેશન જુઓ',
-      scrollLabel: 'વધુ જોવા માટે સ્ક્રોલ કરો',
+        'સચોટ કારીગરી, સર્જનાત્મક વુડવર્ક અને નવીન ડિઝાઇન સોલ્યુશન્સ જે આર્કિટેક્ચરલ વિચારોને જીવંત બનાવે છે.',
+      primaryCta: 'અમારું કામ જુઓ',
+      secondaryCta: 'સંપર્ક કરો',
+      scrollLabel: 'વધુ જોવા સ્ક્રોલ કરો',
     },
     about: {
-      kicker: 'KK Design Studio વિશે',
-      title: 'સંતુલિત પ્રમાણ, કુદરતી પ્રકાશ અને શાંત લક્ઝરી',
-      lead: 'મોટેરા, અમદાવાદમાં સ્થિત KK Design Studio દરેક ઇન્ટિરિયર પ્રોજેક્ટને કુદરતી પ્રકાશ, સુગમતા અને સુંદર ફિનિશિંગના સંયોજન તરીકે જુએ છે.',
-      body: 'અમે માત્ર ટ્રેન્ડને અનુસરવાને બદલે તમારી રોજિંદી જીવનશૈલી અને જરૂરિયાતોને સમજીએ છીએ. નવા એપાર્ટમેન્ટ, મોડ્યુલર કિચન, બેડરૂમ કે ઓફિસ — દરેક જગ્યા સ્પષ્ટ ડ્રોઇંગ્સ અને પારદર્શક મટીરીયલ પસંદગી સાથે ડિઝાઇન કરવામાં આવે છે.',
+      kicker: 'Woodcast Design વિશે',
+      title: 'જ્યાં સર્જનાત્મકતા અને કારીગરી મળે છે.',
+      lead: 'Woodcast Design વિશિષ્ટ વુડન ડિઝાઇન સોલ્યુશન્સ અને આર્કિટેક્ચરલ ડિટેલ્સ બનાવવા માટે સર્જનાત્મકતા, ચોકસાઈ અને કુશળ કારીગરીને એક સાથે લાવે છે.',
+      body: 'સત્ય ઇન્ડસ્ટ્રિયલ પાર્ક-2, ભુવલડી, અમદાવાદમાં સ્થિત, અમે આધુનિક રેસિડેન્શિયલ અને કોમર્શિયલ ઇન્ટિરિયર માટે કસ્ટમાઇઝ્ડ CNC અને ડેકોરેટિવ વુડવર્કિંગ પર ધ્યાન કેન્દ્રિત કરીએ છીએ.',
       pillars: [
-        { label: 'સ્ટુડિયો સ્થાન', value: 'મોટેરા, અમદાવાદ' },
-        { label: 'ગૂગલ રેટિંગ', value: '5.0 સ્ટાર્સ (1 રિવ્યુ)' },
-        { label: 'ડિઝાઇન ક્ષેત્ર', value: 'રેસિડેન્શિયલ અને કોમર્શિયલ' },
-        { label: 'સ્ટુડિયો સમય', value: 'સોમ–શનિ · મુલાકાત કે કૉલ દ્વારા' },
+        { label: 'કેટેગરી', value: 'ઇન્ટિરિયર ડિઝાઇનર' },
+        { label: 'સ્થાન', value: 'ભુવલડી, અમદાવાદ' },
+        { label: 'ગૂગલ રેટિંગ', value: '5.0 / 5 (177 રિવ્યુ)' },
+        { label: 'વિશેષતા', value: 'CNC અને વુડવર્ક' },
       ],
     },
     servicesOverview: {
-      kicker: 'ડિઝાઇન ક્ષમતાઓ',
-      title: 'કસ્ટમાઇઝ્ડ ઇન્ટિરિયર ડિઝાઇન સેવાઓ',
-      subtitle: 'પ્રારંભિક લેઆઉટ પ્લાનિંગથી લઈને મટીરીયલ સિલેક્શન અને ફાઇનલ સ્ટાઇલિંગ સુધી દરેક તબક્કે સ્પષ્ટતા.',
-      editableNote: 'તમારી સાઇટની જરૂરિયાતો અને બજેટ મુજબ સેવાઓ સરળતાથી કસ્ટમાઇઝ કરી શકાય છે.',
-      exploreCta: 'વિગતો જુઓ',
+      kicker: 'અમારી ક્ષમતાઓ',
+      title: 'CNC વુડવર્કિંગ અને ડિઝાઇન સેવાઓ',
+      subtitle:
+        'સચોટ શીટ કટિંગ, બારીક કાર્વિંગ, ડેકોરેટિવ વોલ પેનલ્સ અને કસ્ટમ આર્કિટેક્ચરલ ડિટેલ્સ માટેની સુવ્યવસ્થિત સેવાઓ.',
+      editableNote: 'તમારા પ્રોજેક્ટ ડ્રોઇંગ્સ, મટીરીયલ પસંદગી અને સાઇટ માપ મુજબ સેવાઓ કસ્ટમાઇઝ કરી શકાય છે.',
+      exploreCta: 'વિગતો',
     },
     dedicatedSections: {
-      residentialTag: '01 · રેસિડેન્શિયલ ઇન્ટિરિયર ડિઝાઇન',
-      kitchenTag: '02 · મોડ્યુલર કિચન ડિઝાઇન',
-      bedroomTag: '03 · બેડરૂમ અને લિવિંગ રૂમ ઇન્ટિરિયર્સ',
-      commercialTag: '04 · ઓફિસ અને કોમર્શિયલ ઇન્ટિરિયર્સ',
-      inquireService: 'આ સ્પેસ વિશે પૂછપરછ કરો',
-      keyFocus: 'મુખ્ય ડિઝાઇન ફોકસ',
+      tags: [
+        '01 · CNC MDF કટિંગ',
+        '03 · CNC વુડ કાર્વિંગ',
+        '04 · ડેકોરેટિવ વુડન વોલ પેનલ્સ',
+        '06 · કસ્ટમ વુડન જાલી ડિઝાઇન્સ',
+      ],
+      inquireService: 'આ સેવા વિશે પૂછપરછ કરો',
+      keyFocus: 'મુખ્ય કારીગરી ફોકસ',
     },
     portfolio: {
-      kicker: 'ક્યુરેટેડ કોન્સેપ્ટ ગેલેરી',
-      title: 'પસંદગીના ઇન્ટિરિયર કોન્સેપ્ટ્સ',
+      kicker: 'ડિઝાઇન ગેલેરી',
+      title: 'અમારી કારીગરી. તમારી પ્રેરણા.',
       subtitle:
-        'લિવિંગ રૂમ, મોડ્યુલર કિચન, માસ્ટર બેડરૂમ અને એક્ઝિક્યુટિવ ઓફિસ માટે અમારા ડિઝાઇન કોન્સેપ્ટ્સ જુઓ.',
+        'CNC કટિંગ, MDF ડિઝાઇન્સ, 3D વુડ કાર્વિંગ, ડેકોરેટિવ પેનલ્સ અને ઇન્ટિરિયર વુડવર્કના વિઝ્યુઅલ કોન્સેપ્ટ્સ જુઓ.',
+      placeholderNote:
+        'અહીં બતાવેલ છબીઓ એડિટેબલ રેફરન્સ કોન્સેપ્ટ્સ છે; તે Woodcast Design ના ચકાસાયેલા પૂર્ણ થયેલા પ્રોજેક્ટ્સ નથી. તાજા અપડેટ્સ માટે અમારું Instagram જુઓ.',
       filters: {
-        all: 'બધી જગ્યાઓ',
-        residential: 'રેસિડેન્શિયલ',
-        kitchen: 'મોડ્યુલર કિચન',
-        bedroomLiving: 'બેડરૂમ અને લિવિંગ',
-        commercial: 'કોમર્શિયલ',
+        all: 'બધી ડિઝાઇન્સ',
+        cncCutting: 'CNC કટિંગ',
+        mdfDesigns: 'MDF ડિઝાઇન્સ',
+        woodCarving: 'વુડ કાર્વિંગ',
+        decorativePanels: 'ડેકોરેટિવ પેનલ્સ',
+        interiorWoodwork: 'ઇન્ટિરિયર વુડવર્ક',
       },
       viewDetails: 'કોન્સેપ્ટ જુઓ',
       closeLightbox: 'બંધ કરો',
-      inquireStyle: 'આ સ્ટાઇલ વિશે પૂછપરછ કરો',
+      inquireStyle: 'આ ડિઝાઇન વિશે પૂછો',
       previous: 'પાછળ',
       next: 'આગળ',
     },
     beforeAfter: {
       kicker: 'ઇન્ટરેક્ટિવ ટ્રાન્સફોર્મેશન શોકેસ',
-      title: 'બેઝિક સ્ટ્રક્ચરથી રિફાઇન્ડ લિવિંગ સુધી',
+      title: 'રો બોર્ડથી રિફાઇન્ડ આર્કિટેક્ચર સુધી',
       subtitle:
-        'પ્રારંભિક સ્ટ્રક્ચર અને તૈયાર ઇન્ટિરિયર વિઝન વચ્ચેનો તફાવત જોવા માટે સ્લાઇડરને ડાબે કે જમણે ખસેડો.',
+        'શરૂઆતના ફ્રેમિંગ કે CAD પેટર્ન ડ્રાફ્ટની તૈયાર ડેકોરેટિવ પેનલ અને વુડ કાર્વિંગ કોન્સેપ્ટ સાથે સરખામણી કરવા સ્લાઇડર ખસેડો.',
       beforeLabel: 'પહેલાં (Before)',
       afterLabel: 'પછી (After)',
-      dragHint: 'સ્લાઇડર ખસેડો અથવા એરો કીનો ઉપયોગ કરો',
+      dragHint: 'સ્લાઇડર ખસેડો અથવા એરો કી વાપરો',
       sliderView: 'ઇન્ટરેક્ટિવ સ્લાઇડર',
       splitView: 'બાજુ-બાજુ વ્યૂ',
-      draftBadge: 'આર્કિટેક્ચરલ શેલ અને એલિવેશન ગ્રીડ',
-      draftCaption: 'ફિનિશિંગ પહેલાનું સ્ટ્રક્ચરલ અને MEP પ્લાનિંગ રેફરન્સ',
-      highlightsTitle: 'ટ્રાન્સફોર્મેશનના મુખ્ય અંશો',
-      inquireTransform: 'આવું રિનોવેશન પ્લાન કરો',
+      draftBadge: 'CAD પેટર્ન અને એલિવેશન ડ્રાફ્ટ',
+      draftCaption: 'મશીનિંગ પહેલાંનું વેક્ટર ગ્રીડ અને ડેપ્થ લેઆઉટ રેફરન્સ',
+      highlightsTitle: 'કારીગરીના મુખ્ય અંશો',
+      inquireTransform: 'કસ્ટમ વોલ વિશે ચર્ચા કરો',
     },
     whyChoose: {
-      kicker: 'KK અભિગમ',
-      title: 'ઘરમાલિકો અને બિઝનેસ અમને કેમ પસંદ કરે છે',
+      kicker: 'શા માટે Woodcast Design',
+      title: 'ચોકસાઈ, સર્જનાત્મકતા અને ગુણવત્તાનો સંગમ',
       items: [
         {
           number: '01',
-          title: 'કામ શરૂ કરતાં પહેલાં સ્પષ્ટતા',
-          description:
-            'વિગતવાર સ્પેસ લેઆઉટ, એલિવેશન રેફરન્સ અને ફિનિશ બોર્ડ્સ દ્વારા કામ શરૂ થતાં પહેલાં દરેક ખૂણાની કલ્પના કરી શકાય છે.',
+          title: 'સચોટ કારીગરી',
+          description: 'MDF, HDHMR અને વુડન પેનલ્સ પર સચોટ CNC રાઉટિંગ અને સ્વચ્છ એજ ડિટેલિંગ.',
         },
         {
           number: '02',
-          title: 'ઉત્તમ મટીરીયલ પસંદગી',
-          description:
-            'અમદાવાદના વાતાવરણને અનુરૂપ ટકાઉ નેચરલ સ્ટોન, વોર્મ વિનિયર, મેટ લેમિનેટ્સ અને બ્રશ્ડ મેટલ ફિનિશની પસંદગી.',
+          title: 'સર્જનાત્મક ડિઝાઇન સોલ્યુશન્સ',
+          description: 'વિવિધ સ્પેસને અનુરૂપ સંતુલિત જિયોમેટ્રિક મોટિફ્સ, ફ્લુટેડ પ્રોફાઇલ્સ અને સ્ક્રીન ડિઝાઇન્સ.',
         },
         {
           number: '03',
-          title: 'સ્પેસ-સ્માર્ટ અર્ગોનોમિક્સ',
-          description:
-            'દરેક વોર્ડરોબ, મોડ્યુલર કિચન કેબિનેટ અને સીટિંગ રોજિંદા ઉપયોગ અને સ્ટોરેજની સરળતા માટે માપસર બનાવાય છે.',
+          title: 'ડિટેલ પર ધ્યાન',
+          description: 'દરેક પેનલમાં સ્પેસિંગ, ગ્રૂવ ડેપ્થ, બોર્ડર માર્જિન અને પ્રમાણની ખાસ કાળજી.',
         },
         {
           number: '04',
-          title: 'મોટેરામાં સરળ ઉપલબ્ધતા',
-          description:
-            'મોટેરામાં Decathlon ની પાછળ આવેલો અમારો સ્ટુડિયો મટીરીયલ રિવ્યુ અને સાઇટ કોઓર્ડિનેશન માટે અત્યંત સુવિધાજનક છે.',
+          title: 'આધુનિક ડિઝાઇન કોન્સેપ્ટ્સ',
+          description: 'વોર્મ લાઇટિંગ, વિનિયર, લેમિનેટ અને સ્ટોન સાથે સરળતાથી મેળ ખાતી સ્વચ્છ ડિઝાઇન.',
+        },
+        {
+          number: '05',
+          title: 'કસ્ટમાઇઝ્ડ વુડવર્ક',
+          description: 'તમારી દીવાલ, દરવાજા કે પાર્ટીશનના ચોક્કસ માપ મુજબ તૈયાર થતા પેટર્ન અને પેનલ.',
+        },
+        {
+          number: '06',
+          title: 'ગુણવત્તા-કેન્દ્રિત અભિગમ',
+          description: 'પ્રારંભિક ડ્રોઇંગ મંજૂરીથી ફાઇનલ ફિનિશ સુધી દરેક તબક્કે સુવ્યવસ્થિત ચકાસણી.',
         },
       ],
     },
     process: {
-      kicker: 'અમારી કાર્યપદ્ધતિ',
-      title: 'પાંચ તબક્કાની સુવ્યવસ્થિત ડિઝાઇન પ્રક્રિયા',
-      subtitle: 'તમારો પ્રોજેક્ટ શાંત, પારદર્શક અને સમયસર પૂરો થાય તે માટે સ્પષ્ટ તબક્કાઓ.',
+      kicker: 'અમારી ડિઝાઇન પ્રક્રિયા',
+      title: 'વિચારથી વુડવર્ક સુધીના છ સરળ તબક્કા',
+      subtitle: 'દરેક કટ, ગ્રૂવ અને ફિનિશ તમારા વિઝન મુજબ રહે તે માટે પારદર્શક પ્રક્રિયા.',
       steps: [
         {
           number: '01',
-          title: 'ડિસ્કવરી અને સાઇટ માપણી',
-          description: 'સ્ટુડિયો મુલાકાત કે સાઇટ વિઝિટ દરમિયાન તમારી જરૂરિયાતો અને સમયમર્યાદાની સમજ.',
+          title: 'જરૂરિયાતોની સમજ',
+          description: 'તમારી સ્પેસ, માપ, ડિઝાઇન પસંદગી અને જરૂરિયાતોની વિગતવાર ચર્ચા.',
         },
         {
           number: '02',
-          title: 'કોન્સેપ્ટ અને સ્પેસ પ્લાનિંગ',
-          description: 'કાર્યક્ષમ ફર્નિચર લેઆઉટ અને સુસંગત 3D વિઝ્યુઅલ કોન્સેપ્ટ તૈયાર કરવો.',
+          title: 'ડિઝાઇન કોન્સેપ્ટ અને પ્લાનિંગ',
+          description: 'યોગ્ય પેટર્ન સ્ટાઇલ, પેનલ પ્રમાણ અને પ્લેસમેન્ટની પસંદગી.',
         },
         {
           number: '03',
-          title: 'મટીરીયલ, લાઇટિંગ અને ડ્રોઇંગ્સ',
-          description: 'સ્ટોન, લેમિનેટ્સ, ફેબ્રિક્સ, હાર્ડવેર અને ઇલેક્ટ્રિકલ/સીલિંગ વર્કિંગ ડ્રોઇંગ્સની પસંદગી.',
+          title: 'ડિઝાઇન ડેવલપમેન્ટ',
+          description: 'CAD ડ્રોઇંગ્સ, રિપીટ સ્કેલ, બોર્ડર અને ટૂલપાથ લેઆઉટને આખરી ઓપ.',
         },
         {
           number: '04',
-          title: 'કારીગરી અને સાઇટ કોઓર્ડિનેશન',
-          description: 'કાર્પેન્ટ્રી, મોડ્યુલર ફિટિંગ, સરફેસ ફિનિશ અને લાઇટિંગ ઇન્સ્ટોલેશનનું સંકલન.',
+          title: 'મટીરીયલ અને ડિટેલ પસંદગી',
+          description: 'યોગ્ય MDF, HDHMR, જાડાઈ, કાર્વિંગ ડેપ્થ અને ફિનિશની પસંદગી.',
         },
         {
           number: '05',
-          title: 'સ્ટાઇલિંગ અને ફાઇનલ હેન્ડઓવર',
-          description: 'ફિનિશિંગની ચકાસણી અને સોફ્ટ ફર્નિશિંગ સાથે રહેવા માટે તૈયાર જગ્યાની સોંપણી.',
+          title: 'CNC કટિંગ અને કારીગરી',
+          description: 'સચોટ કટિંગ, કાર્વિંગ, રાઉટિંગ અને એજ ઇન્સ્પેક્શન.',
+        },
+        {
+          number: '06',
+          title: 'ફાઇનલ ફિનિશિંગ અને ડિલિવરી',
+          description: 'ક્વોલિટી ચેક, સુરક્ષિત હેન્ડલિંગ અને ઇન્સ્ટોલેશન માટે તૈયારી.',
         },
       ],
     },
     reviews: {
-      kicker: 'ગ્રાહક વિશ્વાસ',
-      title: 'ગૂગલ પર 5.0 સ્ટાર્સ રેટિંગ',
-      ratingLabel: '5.0 માંથી 5.0',
-      reviewCountLabel: '1 ગૂગલ રિવ્યુના આધારે',
-      verifiedNote:
-        'અમે માત્ર સત્ય અને ચકાસાયેલા રેટિંગ્સ જ દર્શાવીએ છીએ. ક્લાયન્ટ રિવ્યુ અને પૂર્ણ થયેલા પ્રોજેક્ટના ફોટા વાસ્તવિક પ્રોજેક્ટ્સ પૂર્ણ થતાં ઉમેરવામાં આવે છે.',
-      shareFeedbackCta: 'તમારું કન્સલ્ટેશન બુક કરો',
-      disclaimer: 'ચકાસાયેલ સ્ટુડિયો રેટિંગ · મોટેરા, અમદાવાદ',
+      kicker: 'ગૂગલ બિઝનેસ પ્રોફાઇલ',
+      title: 'ગૂગલ પર 177 રિવ્યુ સાથે વિશ્વાસપાત્ર',
+      businessCategory: 'ઇન્ટિરિયર ડિઝાઇનર',
+      reviewCountLabel: '177 ગૂગલ રિવ્યુ',
+      addressLabel: 'બિઝનેસ સરનામું',
+      phoneLabel: 'સંપર્ક નંબર',
+      callNowCta: 'હવે કૉલ કરો',
+      directionsCta: 'દિશા નિર્દેશ મેળવો',
+      viewProfileCta: 'ગૂગલ બિઝનેસ પ્રોફાઇલ જુઓ',
+      disclaimer: 'WOODCAST DESIGN માટે ચકાસાયેલ રેટિંગ સંખ્યા · કોઈ બનાવટી રિવ્યુ દર્શાવવામાં આવ્યા નથી.',
+    },
+    instagram: {
+      kicker: 'Instagram · @woodcast_design',
+      title: 'અમારી સર્જનાત્મક દુનિયા નિહાળો.',
+      subtitle:
+        'અમારા ઓફિશિયલ Instagram પ્રોફાઇલ પર વુડવર્કિંગ ડિટેલ્સ, CNC પેટર્ન, ડેકોરેટિવ પેનલ્સ અને નવી ડિઝાઇન પ્રેરણા જુઓ.',
+      cta: 'INSTAGRAM પર ફોલો કરો',
+      previewNote:
+        'ઉપરના પ્રિવ્યુ ટાઇલ્સ હાલ ક્યુરેટેડ પ્લેસહોલ્ડર ફોટા વાપરે છે. @woodcast_design સીધું જોવા નીચે ક્લિક કરો.',
     },
     faq: {
       kicker: 'સામાન્ય પ્રશ્નો',
-      title: 'શરૂઆત કરતાં પહેલાંના મહત્વપૂર્ણ જવાબો',
+      title: 'શરૂઆત કરતાં પહેલાંના ઉપયોગી જવાબો',
       items: [
         {
-          question: 'KK Design Studio સાથે પ્રારંભિક કન્સલ્ટેશન કેવી રીતે બુક કરવું?',
+          question: 'Woodcast Design માં કઈ CNC વુડવર્કિંગ સેવાઓ માટે પૂછપરછ કરી શકાય?',
           answer:
-            'તમે નીચેનું ઇન્ક્વાયરી ફોર્મ ભરી શકો છો, +91 95588 07736 પર સીધો કૉલ કરી શકો છો અથવા મોટેરા સ્ટુડિયો કે સાઇટ વિઝિટ માટે WhatsApp પર મેસેજ કરી શકો છો.',
+            'તમે CNC MDF કટિંગ, HDHMR CNC કટિંગ, 2D/3D CNC વુડ કાર્વિંગ, ડેકોરેટિવ વુડન વોલ પેનલ્સ, લેઝર કટિંગ ડિઝાઇન્સ, કસ્ટમ વુડન જાલી, આર્કિટેક્ચરલ અને ઇન્ટિરિયર વુડવર્ક માટે પૂછપરછ કરી શકો છો.',
         },
         {
-          question: 'તમે અમદાવાદના કયા વિસ્તારોમાં સેવા આપો છો?',
+          question: 'અમદાવાદમાં Woodcast Design ક્યાં આવેલું છે?',
           answer:
-            'અમારો સ્ટુડિયો મોટેરા, અમદાવાદમાં (Decathlon ની પાછળ, મણિલાલ પાર્ટી પ્લોટ સામે) આવેલો છે, અને અમે સમગ્ર અમદાવાદ તથા ગાંધીનગરમાં રેસિડેન્શિયલ અને કોમર્શિયલ પ્રોજેક્ટ્સની પૂછપરછ સ્વીકારીએ છીએ.',
+            'અમારું સરનામું સત્ય ઇન્ડસ્ટ્રિયલ પાર્ક-2, E-93, ભુવલડી, અમદાવાદ, ગુજરાત 382430, ભારત છે.',
         },
         {
-          question: 'શું તમે માત્ર મોડ્યુલર કિચન અથવા એક રૂમની ડિઝાઇન પણ કરો છો?',
+          question: 'શું દીવાલ કે દરવાજાના માપ મુજબ ડિઝાઇન કસ્ટમાઇઝ થાય છે?',
           answer:
-            'હા, તમે મોડ્યુલર કિચન, માસ્ટર બેડરૂમ કે લિવિંગ રૂમ જેવી ચોક્કસ જગ્યા માટે અથવા સંપૂર્ણ ઘર કે ઓફિસ ઇન્ટિરિયર માટે અમારી સેવા લઈ શકો છો.',
+            'હા, તમારા સાઇટ માપ, સ્કેચ અથવા રેફરન્સ આઇડિયા શેર કરો અને અમે પેટર્ન, બોર્ડર અને ગ્રૂવ સ્પેસિંગ તે મુજબ તૈયાર કરી શકીએ છીએ.',
         },
         {
-          question: 'સ્ટુડિયોની મુલાકાતનો સમય શું છે?',
+          question: 'સંપર્ક કે મુલાકાત કેવી રીતે કરવી?',
           answer:
-            'સોમવારથી શુક્રવાર સવારે 9:00 થી સાંજે 7:00 વાગ્યા સુધી, અને શનિવારે સવારે 9:00 થી બપોરે 3:00 વાગ્યા સુધી ખુલ્લું રહે છે. રવિવારે બંધ રહે છે.',
+            '093758 07378 પર સીધો કૉલ કરો, WhatsApp મેસેજ મોકલો અથવા મુલાકાત પહેલાં સમય નક્કી કરવા ગૂગલ મેપ્સ લોકેશન ખોલો.',
         },
         {
-          question: 'શું કામ શરૂ થતાં પહેલાં મટીરીયલ અને લેઆઉટ જોઈ શકાય છે?',
+          question: 'Woodcast Design ના તાજા અપડેટ્સ ક્યાં જોવા મળે?',
           answer:
-            'હા, અમારી ડિઝાઇન પ્રક્રિયામાં સ્પેસ પ્લાનિંગ, 3D કોન્સેપ્ટ્સ અને મટીરીયલ સિલેક્શનનો સમાવેશ થાય છે જેથી તમે દરેક નિર્ણય આત્મવિશ્વાસથી લઈ શકો.',
+            'Instagram પર @woodcast_design ને ફોલો કરો અથવા અમારી ગૂગલ બિઝનેસ પ્રોફાઇલ જુઓ.',
         },
       ],
     },
     contact: {
-      kicker: 'તમારો પ્રોજેક્ટ શરૂ કરો',
-      title: 'ડિઝાઇન કન્સલ્ટેશન માટે પૂછપરછ કરો',
-      subtitle: 'તમારા ઘર, કિચન અથવા ઓફિસ વિશે થોડી વિગતો શેર કરો. અમે સ્ટુડિયો સમય દરમિયાન ઝડપથી સંપર્ક કરીશું.',
+      kicker: 'વાતચીત શરૂ કરો',
+      title: 'ચાલો કંઈક અનોખું બનાવીએ.',
+      subtitle:
+        'તમારી વુડવર્કિંગ, CNC ડિઝાઇન અથવા ડેકોરેટિવ પેનલની જરૂરિયાતો શેર કરો. ફોર્મ દ્વારા મેસેજ તૈયાર કરી સીધો WhatsApp કે કૉલ કરો.',
       form: {
         nameLabel: 'પૂરું નામ',
-        namePlaceholder: 'તમારું નામ લખો',
-        phoneLabel: 'ફોન / WhatsApp નંબર',
-        phonePlaceholder: '+91 98XXX XXXXX',
-        emailLabel: 'ઈમેલ સરનામું (વૈકલ્પિક)',
+        namePlaceholder: 'તમારું પૂરું નામ લખો',
+        phoneLabel: 'ફોન નંબર',
+        phonePlaceholder: '093758 07378',
+        emailLabel: 'ઈમેલ સરનામું',
         emailPlaceholder: 'you@example.com',
-        spaceTypeLabel: 'પ્રોજેક્ટનો પ્રકાર',
-        spaceOptions: [
-          'સંપૂર્ણ ઘરનું ઇન્ટિરિયર',
-          'મોડ્યુલર કિચન ડિઝાઇન',
-          'બેડરૂમ અને લિવિંગ રૂમ',
-          'ઓફિસ / કોમર્શિયલ સ્પેસ',
-          'રિનોવેશન અને રિમોડેલિંગ',
+        serviceLabel: 'જરૂરી સેવા',
+        serviceOptions: [
+          'CNC MDF કટિંગ',
+          'HDHMR CNC કટિંગ',
+          'CNC વુડ કાર્વિંગ',
+          'ડેકોરેટિવ વુડન વોલ પેનલ્સ',
+          'લેઝર કટિંગ ડિઝાઇન્સ',
+          'કસ્ટમ વુડન જાલી ડિઝાઇન્સ',
+          'આર્કિટેક્ચરલ વુડવર્ક',
+          'કસ્ટમ ઇન્ટિરિયર વુડવર્ક',
         ],
-        areaLabel: 'અંદાજિત વિસ્તાર / લોકેશન',
-        areaPlaceholder: 'દા.ત., 1,450 sq.ft · મોટેરા, અમદાવાદ',
-        messageLabel: 'પ્રોજેક્ટ વિગતો અને નોંધ',
-        messagePlaceholder: 'તમારી પસંદગી, રૂમ કે સમયમર્યાદા વિશે જણાવો...',
-        submitBtn: 'પૂછપરછ મોકલો',
-        whatsappBtn: 'WhatsApp દ્વારા મોકલો',
-        successTitle: 'પૂછપરછ પ્રાપ્ત થઈ',
+        detailsLabel: 'પ્રોજેક્ટ વિગતો',
+        detailsPlaceholder: 'અંદાજિત માપ, બોર્ડ પ્રકાર (MDF/HDHMR), પેટર્ન આઇડિયા લખો...',
+        submitBtn: 'ઇન્ક્વાયરી તૈયાર કરો',
+        whatsappBtn: 'WhatsApp પર મોકલો',
+        callBtn: 'હવે કૉલ કરો',
+        successTitle: 'ઇન્ક્વાયરી સારાંશ તૈયાર છે',
         successBody:
-          'KK Design Studio નો સંપર્ક કરવા બદલ આભાર. અમારી ટીમ ટૂંક સમયમાં તમારો સંપર્ક કરશે અથવા નીચે ક્લિક કરીને સીધી WhatsApp ચેટ શરૂ કરો.',
-        sendAnother: 'બીજી પૂછપરછ મોકલો',
+          'તમારી પ્રોજેક્ટ વિગતો શેર કરવા માટે તૈયાર છે. નીચે ક્લિક કરીને સીધો WhatsApp મેસેજ મોકલો અથવા કૉલ કરો.',
+        backendNote:
+          'નોંધ: આ વેબસાઇટ ફોર્મની વિગતો સર્વર પર આપમેળે મોકલતી નથી. સંપર્ક માટે કૃપા કરીને WhatsApp અથવા 093758 07378 પર કૉલ કરો.',
+        sendAnother: 'ફેરફાર કરો / નવી ઇન્ક્વાયરી',
         errors: {
-          nameRequired: 'કૃપા કરીને તમારું નામ લખો.',
+          nameRequired: 'કૃપા કરીને તમારું પૂરું નામ લખો.',
           phoneInvalid: 'કૃપા કરીને માન્ય 10-અંકનો ફોન નંબર દાખલ કરો.',
           emailInvalid: 'કૃપા કરીને માન્ય ઈમેલ સરનામું લખો.',
-          messageRequired: 'કૃપા કરીને તમારા પ્રોજેક્ટ વિશે ટૂંકી વિગત લખો.',
+          detailsRequired: 'કૃપા કરીને તમારા પ્રોજેક્ટની ટૂંકી વિગત લખો.',
         },
       },
     },
     location: {
-      kicker: 'સ્ટુડિયોની મુલાકાત લો',
-      title: 'મોટેરા, અમદાવાદ સ્ટુડિયો અને સમય',
-      addressTitle: 'સ્ટુડિયોનું સરનામું',
-      hoursTitle: 'કાર્યકાળ (Business Hours)',
-      openNow: 'અત્યારે ખુલ્લું છે',
-      closedNow: 'અત્યારે બંધ છે',
-      callNow: 'કૉલ કરો',
-      whatsappChat: 'WhatsApp ચેટ',
-      openMaps: 'દિશા નિર્દેશ મેળવો',
-      days: ['સોમવાર', 'મંગળવાર', 'બુધવાર', 'ગુરુવાર', 'શુક્રવાર', 'શનિવાર', 'રવિવાર'],
-      monFriHours: '9:00 AM – 7:00 PM',
-      satHours: '9:00 AM – 3:00 PM',
-      closedLabel: 'બંધ',
-      mapFallbackNote: 'ત્રિલોક ગ્લોરી, 8, મણિલાલ પાર્ટી પ્લોટ સામે, Decathlon ની પાછળ, મોટેરા, અમદાવાદ',
+      kicker: 'અમદાવાદમાં અમારું સ્થાન',
+      title: 'ભુવલડી વર્કશોપ અને ગૂગલ મેપ્સ',
+      addressTitle: 'સંપૂર્ણ સરનામું',
+      contactTitle: 'સીધો સંપર્ક',
+      visitNoteTitle: 'મુલાકાત અને ચર્ચા',
+      visitNote:
+        'મુલાકાત પહેલાં ઉપલબ્ધતાની ખાતરી કરવા અને તમારા પ્રોજેક્ટ વિશે ચર્ચા કરવા કૉલ કે WhatsApp કરો.',
+      callNow: 'હવે કૉલ કરો',
+      whatsappChat: 'WhatsApp',
+      openMaps: 'દિશા નિર્દેશ',
+      instagramLink: 'Instagram',
+      mapFallbackNote: 'સત્ય ઇન્ડસ્ટ્રિયલ પાર્ક-2, E-93, ભુવલડી, અમદાવાદ, ગુજરાત 382430, ભારત.',
     },
     footer: {
-      tagline: 'મોટેરા, અમદાવાદમાં શાંત પ્રમાણ, કુદરતી ફિનિશ અને સૂક્ષ્મ ડિઝાઇન સાથેનું લક્ઝરી ઇન્ટિરિયર સ્ટુડિયો.',
+      tagline: 'પ્રીમિયમ વુડવર્કિંગ અને ડિઝાઇન સોલ્યુશન્સ.',
       quickLinksTitle: 'નેવિગેશન',
-      servicesTitle: 'ડિઝાઇન સેવાઓ',
-      studioTitle: 'સ્ટુડિયો સંપર્ક',
+      servicesTitle: 'સેવાઓ',
+      studioTitle: 'સંપર્ક અને સ્થાન',
       rights: 'સર્વ હકો સુરક્ષિત.',
+      openMaps: 'ગૂગલ મેપ્સમાં ખોલો',
+      followInstagram: '@woodcast_design ફોલો કરો',
     },
     floating: {
-      whatsappTooltip: 'WhatsApp પર ચેટ કરો',
-      whatsappPrefill: 'નમસ્તે KK Design Studio, હું અમદાવાદમાં ઇન્ટિરિયર ડિઝાઇન પ્રોજેક્ટ વિશે વાત કરવા માંગુ છું.',
+      whatsappTooltip: 'WhatsApp Woodcast Design',
+      whatsappPrefill:
+        'નમસ્તે Woodcast Design, હું અમદાવાદમાં CNC વુડવર્કિંગ / ડેકોરેટિવ વુડન પેનલ ડિઝાઇન્સ વિશે પૂછપરછ કરવા માંગુ છું.',
       backToTop: 'ઉપર જાઓ',
     },
   },
@@ -675,252 +764,292 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     nav: {
       about: 'हमारे बारे में',
       services: 'सेवाएँ',
-      portfolio: 'पोर्टफोलियो',
+      portfolio: 'गैलरी',
       transformations: 'बिफोर & आफ्टर',
       process: 'प्रक्रिया',
       contact: 'संपर्क',
-      bookConsultation: 'कंसल्टेशन बुक करें',
-      allServices: 'सभी डिज़ाइन सेवाएँ',
-      residential: 'रेजिडेंशियल इंटीरियर',
-      kitchen: 'मॉड्यूलर किचन',
-      bedroomLiving: 'बेडरूम व लिविंग रूम',
-      commercial: 'ऑफिस व कमर्शियल',
+      bookConsultation: 'संपर्क करें',
+      allServices: 'सभी वुडवर्किंग सेवाएँ',
+      serviceItems: [
+        'CNC MDF कटिंग',
+        'HDHMR CNC कटिंग',
+        'CNC वुड कार्विंग',
+        'डेकोरेटिव वुडन वॉल पैनल',
+        'लेज़र कटिंग डिज़ाइन',
+        'कस्टम वुडन जाली डिज़ाइन',
+        'आर्किटेक्चरल वुडवर्क',
+        'कस्टम इंटीरियर वुडवर्क',
+      ],
     },
     hero: {
-      locationLine: 'मोटेरा, अहमदाबाद · 5.0 ★ गूगल रेटिंग',
-      headline: 'आधुनिक जीवनशैली के लिए शांत और भव्य आर्किटेक्चरल डिज़ाइन',
+      locationLine: 'भुवलडी, अहमदाबाद · 5.0 ★ (177 गूगल रिव्यू)',
+      headline: 'Crafting Designs. Shaping Spaces.',
       subheadline:
-        'KK Design Studio मोटेरा, अहमदाबाद में रेजिडेंशियल और कमर्शियल इंटीरियर्स को संतुलित स्पेस प्लानिंग, प्राकृतिक मटीरियल्स और बारीक कारीगरी से आकार देता है।',
-      primaryCta: 'स्टूडियो कंसल्टेशन बुक करें',
-      secondaryCta: 'ट्रांसफॉर्मेशन देखें',
-      scrollLabel: 'अधिक देखने के लिए स्क्रॉल करें',
+        'सटीक कारीगरी, रचनात्मक वुडवर्क और नवाचार से भरे डिज़ाइन समाधान जो आर्किटेक्चरल विचारों को साकार करते हैं।',
+      primaryCta: 'हमारा काम देखें',
+      secondaryCta: 'संपर्क करें',
+      scrollLabel: 'अधिक देखने स्क्रॉल करें',
     },
     about: {
-      kicker: 'KK Design Studio के बारे में',
-      title: 'संतुलित अनुपात, प्राकृतिक रोशनी और सौम्य लग्ज़री',
-      lead: 'मोटेरा, अहमदाबाद स्थित KK Design Studio हर इंटीरियर प्रोजेक्ट को प्राकृतिक रोशनी, कार्यात्मक प्रवाह और परिष्कृत फिनिशिंग के संगम के रूप में देखता है।',
-      body: 'अस्थायी ट्रेंड्स के बजाय हम यह समझते हैं कि आप कैसे रहते, पकाते, आराम करते और काम करते हैं। खाली शेल अपार्टमेंट और मॉड्यूलर किचन से लेकर शांत बेडरूम और आधुनिक ऑफिस तक, हर विवरण स्पष्ट ड्रॉइंग्स और पारदर्शी मटीरियल चयन के साथ तैयार किया जाता है।',
+      kicker: 'Woodcast Design के बारे में',
+      title: 'जहाँ रचनात्मकता और कारीगरी मिलती है।',
+      lead: 'Woodcast Design विशिष्ट वुडन डिज़ाइन समाधान और आर्किटेक्चरल डिटेल्स बनाने के लिए रचनात्मकता, सटीकता और बारीक कारीगरी को एक साथ लाता है।',
+      body: 'सत्य इंडस्ट्रियल पार्क-2, भुवलडी, अहमदाबाद में स्थित, हम आधुनिक रेजिडेंशियल और कमर्शियल इंटीरियर्स के लिए कस्टमाइज़्ड CNC और डेकोरेटिव वुडवर्किंग पर काम करते हैं।',
       pillars: [
-        { label: 'स्टूडियो स्थान', value: 'मोटेरा, अहमदाबाद' },
-        { label: 'गूगल रेटिंग', value: '5.0 स्टार्स (1 रिव्यू)' },
-        { label: 'डिज़ाइन क्षेत्र', value: 'रेजिडेंशियल व कमर्शियल' },
-        { label: 'स्टूडियो समय', value: 'सोम–शनि · विज़िट या कॉल द्वारा' },
+        { label: 'श्रेणी', value: 'इंटीरियर डिज़ाइनर' },
+        { label: 'स्थान', value: 'भुवलडी, अहमदाबाद' },
+        { label: 'गूगल रेटिंग', value: '5.0 / 5 (177 रिव्यू)' },
+        { label: 'विशेषज्ञता', value: 'CNC व वुडवर्क' },
       ],
     },
     servicesOverview: {
-      kicker: 'डिज़ाइन क्षमताएँ',
-      title: 'कस्टमाइज़्ड इंटीरियर डिज़ाइन सेवाएँ',
-      subtitle: 'प्रारंभिक लेआउट प्लानिंग से लेकर मटीरियल चयन और अंतिम स्टाइलिंग तक हर चरण में स्पष्टता।',
-      editableNote: 'आपकी साइट की आवश्यकताओं और बजट के अनुसार सेवाओं को आसानी से कस्टमाइज़ किया जा सकता है।',
-      exploreCta: 'विवरण देखें',
+      kicker: 'हमारी क्षमताएँ',
+      title: 'CNC वुडवर्किंग व डिज़ाइन सेवाएँ',
+      subtitle:
+        'सटीक शीट कटिंग, बारीक कार्विंग, डेकोरेटिव वॉल पैनल और कस्टम आर्किटेक्चरल डिटेल्स के लिए सुव्यवस्थित सेवाएँ।',
+      editableNote: 'आपकी प्रोजेक्ट ड्रॉइंग्स, मटीरियल पसंद और साइट माप के अनुसार सेवाओं को कस्टमाइज़ किया जा सकता है।',
+      exploreCta: 'विवरण',
     },
     dedicatedSections: {
-      residentialTag: '01 · रेजिडेंशियल इंटीरियर डिज़ाइन',
-      kitchenTag: '02 · मॉड्यूलर किचन डिज़ाइन',
-      bedroomTag: '03 · बेडरूम और लिविंग रूम इंटीरियर',
-      commercialTag: '04 · ऑफिस और कमर्शियल इंटीरियर',
-      inquireService: 'इस स्पेस के बारे में पूछें',
-      keyFocus: 'मुख्य डिज़ाइन फोकस',
+      tags: [
+        '01 · CNC MDF कटिंग',
+        '03 · CNC वुड कार्विंग',
+        '04 · डेकोरेटिव वुडन वॉल पैनल',
+        '06 · कस्टम वुडन जाली डिज़ाइन',
+      ],
+      inquireService: 'इस सेवा के बारे में पूछें',
+      keyFocus: 'मुख्य कारीगरी फोकस',
     },
     portfolio: {
-      kicker: 'क्यूरेटेड कॉन्सेप्ट गैलरी',
-      title: 'चयनित इंटीरियर कॉन्सेप्ट्स',
+      kicker: 'डिज़ाइन गैलरी',
+      title: 'हमारी कारीगरी. आपकी प्रेरणा.',
       subtitle:
-        'लिविंग रूम, मॉड्यूलर किचन, मास्टर बेडरूम और एग्जीक्यूटिव ऑफिस के लिए हमारे डिज़ाइन कॉन्सेप्ट्स देखें।',
+        'CNC कटिंग, MDF डिज़ाइन, 3D वुड कार्विंग, डेकोरेटिव पैनल और इंटीरियर वुडवर्क के विज़ुअल कॉन्सेप्ट्स देखें।',
+      placeholderNote:
+        'यहाँ दिखाई गई छवियाँ संपादन योग्य रेफरेंस कॉन्सेप्ट्स हैं; ये Woodcast Design के प्रमाणित पूर्ण प्रोजेक्ट्स नहीं हैं। नवीनतम अपडेट के लिए हमारा Instagram देखें।',
       filters: {
-        all: 'सभी स्पेस',
-        residential: 'रेजिडेंशियल',
-        kitchen: 'मॉड्यूलर किचन',
-        bedroomLiving: 'बेडरूम व लिविंग',
-        commercial: 'कमर्शियल',
+        all: 'सभी डिज़ाइन',
+        cncCutting: 'CNC कटिंग',
+        mdfDesigns: 'MDF डिज़ाइन',
+        woodCarving: 'वुड कार्विंग',
+        decorativePanels: 'डेकोरेटिव पैनल',
+        interiorWoodwork: 'इंटीरियर वुडवर्क',
       },
       viewDetails: 'कॉन्सेप्ट देखें',
       closeLightbox: 'बंद करें',
-      inquireStyle: 'इस स्टाइल के बारे में पूछें',
+      inquireStyle: 'इस डिज़ाइन के बारे में पूछें',
       previous: 'पिछला',
       next: 'अगला',
     },
     beforeAfter: {
       kicker: 'इंटरैक्टिव ट्रांसफॉर्मेशन शोकेस',
-      title: 'रॉ स्ट्रक्चर से रिफाइंड लिविंग तक',
+      title: 'रॉ बोर्ड से रिफाइंड आर्किटेक्चर तक',
       subtitle:
-        'शुरुआती स्ट्रक्चर और तैयार इंटीरियर विज़न के बीच का अंतर देखने के लिए स्लाइडर को बाएँ या दाएँ खींचें।',
+        'शुरुआती फ्रेमिंग या CAD पैटर्न ड्राफ्ट की तैयार डेकोरेटिव पैनल व वुड कार्विंग कॉन्सेप्ट से तुलना करने के लिए स्लाइडर खींचें।',
       beforeLabel: 'पहले (Before)',
       afterLabel: 'बाद में (After)',
-      dragHint: 'स्लाइडर खींचें या एरो की का उपयोग करें',
+      dragHint: 'स्लाइडर खींचें या एरो की दबाएँ',
       sliderView: 'इंटरैक्टिव स्लाइडर',
       splitView: 'साइड-बाई-साइड',
-      draftBadge: 'आर्किटेक्चरल शेल व एलिवेशन ग्रिड',
-      draftCaption: 'फिनिशिंग से पहले का स्ट्रक्चरल और MEP प्लानिंग संदर्भ',
-      highlightsTitle: 'रूपांतरण के मुख्य बिंदु',
-      inquireTransform: 'ऐसा रिनोवेशन प्लान करें',
+      draftBadge: 'CAD पैटर्न व एलिवेशन ड्राफ्ट',
+      draftCaption: 'मशीनिंग से पहले वेक्टर ग्रिड और डेप्थ लेआउट संदर्भ',
+      highlightsTitle: 'कारीगरी के मुख्य बिंदु',
+      inquireTransform: 'कस्टम वॉल पर चर्चा करें',
     },
     whyChoose: {
-      kicker: 'KK दृष्टिकोण',
-      title: 'गृहस्वामी और व्यवसाय हमें क्यों चुनते हैं',
+      kicker: 'क्यों चुनें Woodcast Design',
+      title: 'सटीकता, रचनात्मकता और देखभाल का संगम',
       items: [
         {
           number: '01',
-          title: 'कार्य से पहले पूर्ण स्पष्टता',
-          description:
-            'विस्तृत स्पेस लेआउट, एलिवेशन संदर्भ और फिनिश बोर्ड्स के माध्यम से आप काम शुरू होने से पहले हर कोने की कल्पना कर सकते हैं।',
+          title: 'सटीक कारीगरी',
+          description: 'MDF, HDHMR और वुडन पैनल पर सटीक CNC राउटिंग और स्वच्छ एज डिटेलिंग।',
         },
         {
           number: '02',
-          title: 'सटीक मटीरियल चयन',
-          description:
-            'अहमदाबाद के मौसम के अनुकूल प्राकृतिक स्टोन, वॉर्म वुड विनीयर, मैट लैमिनेट्स और ब्रश्ड मेटल फिनिश का संतुलित चयन।',
+          title: 'रचनात्मक डिज़ाइन समाधान',
+          description: 'विभिन्न स्पेस के अनुरूप संतुलित जियोमेट्रिक मोटिफ्स, फ्लूटेड प्रोफाइल और स्क्रीन डिज़ाइन।',
         },
         {
           number: '03',
-          title: 'स्पेस-स्मार्ट एर्गोनॉमिक्स',
-          description:
-            'हर वार्डरोब, मॉड्यूलर किचन कैबिनेट और सीटिंग को दैनिक उपयोग और स्मार्ट स्टोरेज के लिए सटीक माप के साथ डिज़ाइन किया जाता है।',
+          title: 'बारीक विवरण पर ध्यान',
+          description: 'हर पैनल में स्पेसिंग, ग्रूव डेप्थ, बॉर्डर मार्जिन और अनुपात की विशेष देखभाल।',
         },
         {
           number: '04',
-          title: 'मोटेरा में सुलभ स्टूडियो',
-          description:
-            'मोटेरा में Decathlon के पीछे स्थित हमारा स्टूडियो मटीरियल समीक्षा और साइट समन्वय के लिए बेहद सुविधाजनक है।',
+          title: 'आधुनिक डिज़ाइन कॉन्सेप्ट्स',
+          description: 'वॉर्म लाइटिंग, विनीयर, लैमिनेट और स्टोन के साथ सहजता से मेल खाने वाले स्वच्छ डिज़ाइन।',
+        },
+        {
+          number: '05',
+          title: 'कस्टमाइज़्ड वुडवर्क',
+          description: 'आपकी दीवार, दरवाजे या पार्टीशन के सटीक माप के अनुसार तैयार पैटर्न और पैनल।',
+        },
+        {
+          number: '06',
+          title: 'गुणवत्ता-केंद्रित दृष्टिकोण',
+          description: 'प्रारंभिक ड्रॉइंग स्वीकृति से अंतिम फिनिश तक हर चरण में सुव्यवस्थित समीक्षा।',
         },
       ],
     },
     process: {
-      kicker: 'हमारी कार्यप्रणाली',
-      title: 'पाँच चरणों की सुव्यवस्थित डिज़ाइन प्रक्रिया',
-      subtitle: 'आपका प्रोजेक्ट शांत, पारदर्शी और समयबद्ध रहे, इसके लिए स्पष्ट चरण।',
+      kicker: 'हमारी डिज़ाइन प्रक्रिया',
+      title: 'विचार से वुडवर्क तक छह स्पष्ट चरण',
+      subtitle: 'हर कट, ग्रूव और फिनिश आपकी दृष्टि के अनुरूप रहे, इसके लिए पारदर्शी कार्यप्रणाली।',
       steps: [
         {
           number: '01',
-          title: 'डिस्कवरी व साइट मापन',
-          description: 'स्टूडियो मुलाकात या साइट विज़िट के दौरान आपकी आवश्यकताओं और समय-सीमा को समझना।',
+          title: 'आवश्यकताओं को समझना',
+          description: 'आपकी स्पेस, माप, डिज़ाइन दिशा और जरूरतों पर विस्तृत चर्चा।',
         },
         {
           number: '02',
-          title: 'कॉन्सेप्ट व स्पेस प्लानिंग',
-          description: 'कार्यात्मक फर्नीचर लेआउट और सुसंगत 3D विज़ुअल कॉन्सेप्ट तैयार करना।',
+          title: 'डिज़ाइन कॉन्सेप्ट व प्लानिंग',
+          description: 'उपयुक्त पैटर्न शैली, पैनल अनुपात और स्थान का चयन।',
         },
         {
           number: '03',
-          title: 'मटीरियल, लाइटिंग व ड्रॉइंग्स',
-          description: 'स्टोन, लैमिनेट्स, फैब्रिक्स, हार्डवेयर और इलेक्ट्रिकल/सीलिंग वर्किंग ड्रॉइंग्स का चयन।',
+          title: 'डिज़ाइन डेवलपमेंट',
+          description: 'CAD ड्रॉइंग्स, रिपीट स्केल, बॉर्डर और टूलपाथ लेआउट को अंतिम रूप देना।',
         },
         {
           number: '04',
-          title: 'कारीगरी व साइट समन्वय',
-          description: 'कार्पेंट्री, मॉड्यूलर इंस्टॉलेशन, सरफेस फिनिश और लाइटिंग का सटीक समन्वय।',
+          title: 'मटीरियल व डिटेल चयन',
+          description: 'उपयुक्त MDF, HDHMR, मोटाई, कार्विंग डेप्थ और फिनिश का चयन।',
         },
         {
           number: '05',
-          title: 'स्टाइलिंग व फाइनल हैंडओवर',
-          description: 'फिनिशिंग की जाँच और सॉफ्ट फर्निशिंग के साथ रहने के लिए तैयार स्पेस की सुपुर्दगी।',
+          title: 'CNC कटिंग व कारीगरी',
+          description: 'सटीक कटिंग, कार्विंग, राउटिंग और एज निरीक्षण।',
+        },
+        {
+          number: '06',
+          title: 'अंतिम फिनिशिंग व डिलीवरी',
+          description: 'गुणवत्ता जांच, सुरक्षित पैकिंग और इंस्टॉलेशन के लिए तैयारी।',
         },
       ],
     },
     reviews: {
-      kicker: 'ग्राहक विश्वास',
-      title: 'गूगल पर 5.0 स्टार्स रेटिंग',
-      ratingLabel: '5.0 में से 5.0',
-      reviewCountLabel: '1 गूगल रिव्यू के आधार पर',
-      verifiedNote:
-        'हम केवल सत्यापित रेटिंग और वास्तविक ग्राहक प्रतिक्रिया ही प्रदर्शित करते हैं। प्रोजेक्ट पूर्ण होने पर वास्तविक समीक्षाएँ और तस्वीरें जोड़ी जाती हैं।',
-      shareFeedbackCta: 'अपना कंसल्टेशन बुक करें',
-      disclaimer: 'सत्यापित स्टूडियो रेटिंग · मोटेरा, अहमदाबाद',
+      kicker: 'गूगल बिज़नेस प्रोफाइल',
+      title: 'गूगल पर 177 रिव्यू के साथ विश्वसनीय',
+      businessCategory: 'इंटीरियर डिज़ाइनर',
+      reviewCountLabel: '177 गूगल रिव्यू',
+      addressLabel: 'बिज़नेस पता',
+      phoneLabel: 'संपर्क नंबर',
+      callNowCta: 'अभी कॉल करें',
+      directionsCta: 'दिशा-निर्देश पाएँ',
+      viewProfileCta: 'गूगल बिज़नेस प्रोफाइल देखें',
+      disclaimer: 'WOODCAST DESIGN के लिए प्रमाणित रेटिंग संख्या · कोई काल्पनिक समीक्षा नहीं दिखाई गई है।',
+    },
+    instagram: {
+      kicker: 'Instagram · @woodcast_design',
+      title: 'हमारी रचनात्मक दुनिया देखें।',
+      subtitle:
+        'हमारे आधिकारिक Instagram प्रोफाइल पर वुडवर्किंग डिटेल्स, CNC पैटर्न, डेकोरेटिव पैनल और ताज़ा डिज़ाइन प्रेरणा देखें।',
+      cta: 'INSTAGRAM पर फॉलो करें',
+      previewNote:
+        'ऊपर दिखाए गए प्रीव्यू कार्ड्स अभी क्यूरेटेड प्लेसहोल्डर छवियों का उपयोग करते हैं। @woodcast_design सीधे देखने के लिए नीचे क्लिक करें।',
     },
     faq: {
       kicker: 'अक्सर पूछे जाने वाले प्रश्न',
-      title: 'शुरुआत करने से पहले महत्वपूर्ण जानकारी',
+      title: 'शुरुआत से पहले उपयोगी उत्तर',
       items: [
         {
-          question: 'KK Design Studio के साथ शुरुआती कंसल्टेशन कैसे बुक करें?',
+          question: 'Woodcast Design में किन CNC वुडवर्किंग सेवाओं के लिए पूछताछ की जा सकती है?',
           answer:
-            'आप नीचे दिया गया फॉर्म भर सकते हैं, +91 95588 07736 पर सीधे कॉल कर सकते हैं या मोटेरा स्टूडियो या साइट विज़िट के लिए WhatsApp पर संदेश भेज सकते हैं।',
+            'आप CNC MDF कटिंग, HDHMR CNC कटिंग, 2D/3D CNC वुड कार्विंग, डेकोरेटिव वुडन वॉल पैनल, लेज़र कटिंग डिज़ाइन, कस्टम वुडन जाली, आर्किटेक्चरल और इंटीरियर वुडवर्क के लिए पूछताछ कर सकते हैं।',
         },
         {
-          question: 'आप अहमदाबाद के किन क्षेत्रों में सेवाएँ देते हैं?',
+          question: 'अहमदाबाद में Woodcast Design कहाँ स्थित है?',
           answer:
-            'हमारा स्टूडियो मोटेरा, अहमदाबाद (Decathlon के पीछे, मणिलाल पार्टी प्लॉट के सामने) में स्थित है, और हम पूरे अहमदाबाद व गांधीनगर में रेजिडेंशियल और कमर्शियल प्रोजेक्ट्स स्वीकार करते हैं।',
+            'हमारा पता सत्य इंडस्ट्रियल पार्क-2, E-93, भुवलडी, अहमदाबाद, गुजरात 382430, भारत है।',
         },
         {
-          question: 'क्या आप केवल मॉड्यूलर किचन या किसी एक कमरे का भी डिज़ाइन करते हैं?',
+          question: 'क्या दीवार या दरवाज़े के माप के अनुसार डिज़ाइन कस्टमाइज़ होते हैं?',
           answer:
-            'हाँ, आप मॉड्यूलर किचन, मास्टर बेडरूम या लिविंग रूम जैसे विशिष्ट हिस्से के लिए या संपूर्ण घर व ऑफिस इंटीरियर के लिए संपर्क कर सकते हैं।',
+            'हाँ, अपने साइट माप, स्केच या रेफरेंस आइडिया साझा करें और हम पैटर्न, बॉर्डर और ग्रूव स्पेसिंग उसी अनुसार तैयार कर सकते हैं।',
         },
         {
-          question: 'स्टूडियो के खुलने का समय क्या है?',
+          question: 'संपर्क या विज़िट कैसे करें?',
           answer:
-            'सोमवार से शुक्रवार सुबह 9:00 से शाम 7:00 बजे तक, और शनिवार सुबह 9:00 से दोपहर 3:00 बजे तक। रविवार को बंद रहता है।',
+            '093758 07378 पर सीधे कॉल करें, WhatsApp संदेश भेजें या विज़िट से पहले समय तय करने के लिए गूगल मैप्स लोकेशन खोलें।',
         },
         {
-          question: 'क्या काम शुरू होने से पहले मटीरियल और लेआउट देख सकते हैं?',
+          question: 'Woodcast Design के ताज़ा अपडेट्स कहाँ देखें?',
           answer:
-            'हाँ, हमारी डिज़ाइन प्रक्रिया में स्पेस प्लानिंग, 3D कॉन्सेप्ट और मटीरियल चयन शामिल है ताकि आप हर निर्णय पूरे विश्वास के साथ ले सकें।',
+            'Instagram पर @woodcast_design को फॉलो करें या हमारी गूगल बिज़नेस प्रोफाइल देखें।',
         },
       ],
     },
     contact: {
-      kicker: 'अपना प्रोजेक्ट शुरू करें',
-      title: 'डिज़ाइन कंसल्टेशन का अनुरोध करें',
-      subtitle: 'अपने घर, किचन या ऑफिस के बारे में कुछ विवरण साझा करें। हम स्टूडियो समय के भीतर शीघ्र संपर्क करेंगे।',
+      kicker: 'बातचीत शुरू करें',
+      title: 'आइए कुछ असाधारण बनाएँ।',
+      subtitle:
+        'अपनी वुडवर्किंग, CNC डिज़ाइन या डेकोरेटिव पैनल आवश्यकताओं को साझा करें। फ़ॉर्म से विवरण तैयार करें और सीधे WhatsApp या कॉल के माध्यम से भेजें।',
       form: {
         nameLabel: 'पूरा नाम',
-        namePlaceholder: 'अपना नाम लिखें',
-        phoneLabel: 'फोन / WhatsApp नंबर',
-        phonePlaceholder: '+91 98XXX XXXXX',
-        emailLabel: 'ईमेल पता (वैकल्पिक)',
+        namePlaceholder: 'अपना पूरा नाम लिखें',
+        phoneLabel: 'फ़ोन नंबर',
+        phonePlaceholder: '093758 07378',
+        emailLabel: 'ईमेल पता',
         emailPlaceholder: 'you@example.com',
-        spaceTypeLabel: 'प्रोजेक्ट का प्रकार',
-        spaceOptions: [
-          'संपूर्ण घर का इंटीरियर',
-          'मॉड्यूलर किचन डिज़ाइन',
-          'बेडरूम और लिविंग रूम',
-          'ऑफिस / कमर्शियल स्पेस',
-          'रिनोवेशन और रीमॉडलिंग',
+        serviceLabel: 'आवश्यक सेवा',
+        serviceOptions: [
+          'CNC MDF कटिंग',
+          'HDHMR CNC कटिंग',
+          'CNC वुड कार्विंग',
+          'डेकोरेटिव वुडन वॉल पैनल',
+          'लेज़र कटिंग डिज़ाइन',
+          'कस्टम वुडन जाली डिज़ाइन',
+          'आर्किटेक्चरल वुडवर्क',
+          'कस्टम इंटीरियर वुडवर्क',
         ],
-        areaLabel: 'अनुमानित क्षेत्रफल / स्थान',
-        areaPlaceholder: 'उदा., 1,450 sq.ft · मोटेरा, अहमदाबाद',
-        messageLabel: 'प्रोजेक्ट विवरण और नोट्स',
-        messagePlaceholder: 'अपनी पसंद, कमरों या समय-सीमा के बारे में बताएँ...',
-        submitBtn: 'अनुरोध भेजें',
+        detailsLabel: 'प्रोजेक्ट विवरण',
+        detailsPlaceholder: 'अनुमानित आकार, बोर्ड प्रकार (MDF/HDHMR), पैटर्न विचार लिखें...',
+        submitBtn: 'पूछताछ तैयार करें',
         whatsappBtn: 'WhatsApp पर भेजें',
-        successTitle: 'अनुरोध प्राप्त हुआ',
+        callBtn: 'अभी कॉल करें',
+        successTitle: 'पूछताछ सारांश तैयार है',
         successBody:
-          'KK Design Studio से संपर्क करने के लिए धन्यवाद। हमारी टीम शीघ्र आपसे संपर्क करेगी, या नीचे क्लिक करके सीधी WhatsApp चैट शुरू करें।',
-        sendAnother: 'नया अनुरोध भेजें',
+          'आपका प्रोजेक्ट विवरण साझा करने के लिए तैयार है। नीचे टैप करके WhatsApp पर भेजें या अभी कॉल करें।',
+        backendNote:
+          'नोट: यह वेबसाइट फ़ॉर्म डेटा को सर्वर पर स्वतः नहीं भेजती। कृपया हमसे जुड़ने के लिए WhatsApp या 093758 07378 पर कॉल करें।',
+        sendAnother: 'संपादित करें / नई पूछताछ',
         errors: {
-          nameRequired: 'कृपया अपना नाम लिखें।',
-          phoneInvalid: 'कृपया मान्य 10-अंकीय फोन नंबर दर्ज करें।',
-          emailInvalid: 'कृपया मान्य ईमेल पता दर्ज करें।',
-          messageRequired: 'कृपया अपने प्रोजेक्ट के बारे में संक्षिप्त जानकारी लिखें।',
+          nameRequired: 'कृपया अपना पूरा नाम लिखें।',
+          phoneInvalid: 'कृपया मान्य 10-अंकों का फ़ोन नंबर दर्ज करें।',
+          emailInvalid: 'कृपया मान्य ईमेल पता लिखें।',
+          detailsRequired: 'कृपया अपने प्रोजेक्ट का संक्षिप्त विवरण लिखें।',
         },
       },
     },
     location: {
-      kicker: 'स्टूडियो विज़िट करें',
-      title: 'मोटेरा, अहमदाबाद स्टूडियो और समय',
-      addressTitle: 'स्टूडियो का पता',
-      hoursTitle: 'कार्य समय (Business Hours)',
-      openNow: 'अभी खुला है',
-      closedNow: 'अभी बंद है',
-      callNow: 'कॉल करें',
-      whatsappChat: 'WhatsApp चैट',
-      openMaps: 'दिशा-निर्देश देखें',
-      days: ['सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार', 'रविवार'],
-      monFriHours: '9:00 AM – 7:00 PM',
-      satHours: '9:00 AM – 3:00 PM',
-      closedLabel: 'बंद',
-      mapFallbackNote: 'त्रिलोक ग्लोरी, 8, मणिलाल पार्टी प्लॉट के सामने, Decathlon के पीछे, मोटेरा, अहमदाबाद',
+      kicker: 'अहमदाबाद में हमारा स्थान',
+      title: 'भुवलडी वर्कशॉप व गूगल मैप्स',
+      addressTitle: 'पूरा पता',
+      contactTitle: 'सीधा संपर्क',
+      visitNoteTitle: 'विज़िट व चर्चा',
+      visitNote:
+        'आने से पहले उपलब्धता सुनिश्चित करने और प्रोजेक्ट पर चर्चा के लिए कृपया कॉल या WhatsApp करें।',
+      callNow: 'अभी कॉल करें',
+      whatsappChat: 'WhatsApp',
+      openMaps: 'दिशा-निर्देश',
+      instagramLink: 'Instagram',
+      mapFallbackNote: 'सत्य इंडस्ट्रियल पार्क-2, E-93, भुवलडी, अहमदाबाद, गुजरात 382430, भारत।',
     },
     footer: {
-      tagline: 'मोटेरा, अहमदाबाद में संतुलित अनुपात, प्राकृतिक फिनिश और परिष्कृत कारीगरी के साथ लग्ज़री इंटीरियर डिज़ाइन।',
+      tagline: 'प्रीमियम वुडवर्किंग और डिज़ाइन समाधान।',
       quickLinksTitle: 'नेविगेशन',
-      servicesTitle: 'डिज़ाइन सेवाएँ',
-      studioTitle: 'स्टूडियो संपर्क',
+      servicesTitle: 'सेवाएँ',
+      studioTitle: 'संपर्क व स्थान',
       rights: 'सर्वाधिकार सुरक्षित।',
+      openMaps: 'गूगल मैप्स में खोलें',
+      followInstagram: '@woodcast_design फॉलो करें',
     },
     floating: {
-      whatsappTooltip: 'WhatsApp पर चैट करें',
-      whatsappPrefill: 'नमस्ते KK Design Studio, मैं अहमदाबाद में इंटीरियर डिज़ाइन प्रोजेक्ट के बारे में बात करना चाहता/चाहती हूँ।',
+      whatsappTooltip: 'WhatsApp Woodcast Design',
+      whatsappPrefill:
+        'नमस्ते Woodcast Design, मैं अहमदाबाद में CNC वुडवर्किंग / डेकोरेटिव वुडन पैनल डिज़ाइन के बारे में पूछताछ करना चाहता हूँ।',
       backToTop: 'ऊपर जाएँ',
     },
   },

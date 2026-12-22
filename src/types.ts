@@ -2,10 +2,11 @@ export type Language = 'en' | 'gu' | 'hi';
 
 export type ProjectCategory =
   | 'all'
-  | 'residential'
-  | 'kitchen'
-  | 'bedroom-living'
-  | 'commercial';
+  | 'cnc-cutting'
+  | 'mdf-designs'
+  | 'wood-carving'
+  | 'decorative-panels'
+  | 'interior-woodwork';
 
 export interface LocalizedText {
   en: string;
@@ -46,6 +47,7 @@ export interface ServiceOffering {
   id: string;
   number: string;
   anchorId: string;
+  spotlight?: boolean;
   title: LocalizedText;
   summary: LocalizedText;
   deliverables: {
@@ -54,4 +56,10 @@ export interface ServiceOffering {
     hi: string[];
   };
   image: string;
+}
+
+export interface InstagramGalleryItem {
+  id: string;
+  image: string;
+  caption: LocalizedText;
 }

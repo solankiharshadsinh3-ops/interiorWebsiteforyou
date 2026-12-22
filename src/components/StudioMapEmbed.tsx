@@ -36,7 +36,7 @@ const StudioMapScene: React.FC<{ language: Language }> = ({ language }) => {
         if (PlaceClass && typeof PlaceClass.searchByText === 'function') {
           const { places } = await PlaceClass.searchByText({
             textQuery:
-              'KK Design Studio Trilok Glory Motera Ahmedabad Gujarat 380005',
+              'Woodcast Design Satya Industrial Park-2 E-93 Bhuvaladi Ahmedabad Gujarat 382430',
             fields: ['location', 'displayName'],
             maxResultCount: 1,
           });
@@ -48,7 +48,7 @@ const StudioMapScene: React.FC<{ language: Language }> = ({ language }) => {
           }
         }
       } catch {
-        // Retain Motera default coordinates on quota/network error
+        // Retain Bhuvaladi default coordinates on quota/network error
       }
     };
 
@@ -94,7 +94,7 @@ const StudioMapScene: React.FC<{ language: Language }> = ({ language }) => {
               {STUDIO_INFO.address.line1}, {STUDIO_INFO.address.line2}
             </p>
             <a
-              href={STUDIO_INFO.googleMapsSearchUrl}
+              href={STUDIO_INFO.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-medium text-[#8C6B37] underline"

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kk-design-studio-v1';
+const CACHE_NAME = 'woodcast-design-v1';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

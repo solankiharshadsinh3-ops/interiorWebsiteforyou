@@ -46,10 +46,11 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language }) 
 
   const filterButtons: { id: ProjectCategory; label: string }[] = [
     { id: 'all', label: t.filters.all },
-    { id: 'residential', label: t.filters.residential },
-    { id: 'kitchen', label: t.filters.kitchen },
-    { id: 'bedroom-living', label: t.filters.bedroomLiving },
-    { id: 'commercial', label: t.filters.commercial },
+    { id: 'cnc-cutting', label: t.filters.cncCutting },
+    { id: 'mdf-designs', label: t.filters.mdfDesigns },
+    { id: 'wood-carving', label: t.filters.woodCarving },
+    { id: 'decorative-panels', label: t.filters.decorativePanels },
+    { id: 'interior-woodwork', label: t.filters.interiorWoodwork },
   ];
 
   return (
@@ -162,6 +163,10 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language }) 
             );
           })}
         </div>
+
+        <p className="mt-6 text-xs text-[#57534E] text-center max-w-2xl mx-auto leading-relaxed">
+          {t.placeholderNote}
+        </p>
       </div>
 
       {/* Fullscreen Lightbox Modal */}
@@ -237,7 +242,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language }) 
               <div className="mt-8 space-y-3">
                 <a
                   href={buildWhatsAppUrl(
-                    `Hello KK Design Studio, I liked the "${activeItem.title.en}" concept and would like to discuss a similar interior.`
+                    `Hello Woodcast Design, I liked the "${activeItem.title.en}" concept and would like to inquire about similar CNC / woodworking designs.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

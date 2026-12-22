@@ -18,16 +18,11 @@ export const AboutAndServices: React.FC<AboutAndServicesProps> = ({
   const tServices = TRANSLATIONS[language].servicesOverview;
   const tDedicated = TRANSLATIONS[language].dedicatedSections;
 
-  const dedicatedTags = [
-    tDedicated.residentialTag,
-    tDedicated.kitchenTag,
-    tDedicated.bedroomTag,
-    tDedicated.commercialTag,
-  ];
+  const spotlightServices = EDITABLE_SERVICES.filter((service) => service.spotlight);
 
   return (
     <>
-      {/* 2. About KK Design Studio */}
+      {/* 2. About Woodcast Design */}
       <section id="about" className="py-20 sm:py-28 bg-[#FAF8F4]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <RevealBlock>
@@ -55,7 +50,7 @@ export const AboutAndServices: React.FC<AboutAndServicesProps> = ({
             </div>
           </RevealBlock>
 
-          {/* Studio Fact Strip */}
+          {/* Verified Business Fact Strip */}
           <RevealBlock delayMs={100}>
             <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 border-y border-[#E2DAC9] divide-y lg:divide-y-0 lg:divide-x divide-[#E2DAC9]">
               {tAbout.pillars.map((pillar) => (
@@ -73,7 +68,7 @@ export const AboutAndServices: React.FC<AboutAndServicesProps> = ({
 
       <SectionDivider variant="arch" surface="ivory" />
 
-      {/* 3. Interior Design Services Overview */}
+      {/* 3. CNC Woodworking & Design Services Overview (All 8 Editable Services) */}
       <section id="services" className="py-20 sm:py-28 bg-[#F3EFE7]">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <RevealBlock>
@@ -98,34 +93,44 @@ export const AboutAndServices: React.FC<AboutAndServicesProps> = ({
             </div>
           </RevealBlock>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {EDITABLE_SERVICES.map((service, idx) => (
-              <RevealBlock key={service.id} delayMs={idx * 60}>
-                <article className="h-full bg-[#FAF8F4] border border-[#E2DAC9] rounded-xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-[#C8A870] hover:shadow-[0_12px_32px_rgba(28,27,25,0.06)]">
+              <RevealBlock key={service.id} delayMs={idx * 45}>
+                <article
+                  id={service.spotlight ? undefined : service.anchorId}
+                  className="h-full bg-[#FAF8F4] border border-[#E2DAC9] rounded-xl p-6 flex flex-col justify-between transition-all duration-300 hover:border-[#C8A870] hover:shadow-[0_12px_32px_rgba(28,27,25,0.06)] scroll-mt-24"
+                >
                   <div>
-                    <div className="flex items-center justify-between gap-4 mb-5">
+                    <div className="flex items-center justify-between gap-3 mb-4">
                       <span className="font-display text-2xl text-[#8C6B37] tabular-nums">
                         {service.number}.
                       </span>
                       <a
-                        href={`#${service.anchorId}`}
-                        className="text-xs font-medium text-[#57534E] hover:text-[#1C1B19] inline-flex items-center gap-1.5 transition-colors"
+                        href={service.spotlight ? `#${service.anchorId}` : '#contact'}
+                        onClick={() => {
+                          if (!service.spotlight) {
+                            onSelectServiceForInquiry(service.title[language]);
+                          }
+                        }}
+                        className="text-xs font-medium text-[#57534E] hover:text-[#1C1B19] inline-flex items-center gap-1 transition-colors"
                       >
-                        <span>{tServices.exploreCta}</span>
+                        <span>
+                          {service.spotlight ? tServices.exploreCta : tDedicated.inquireService.split(' ')[0]}
+                        </span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </a>
                     </div>
 
-                    <h3 className="font-display text-2xl sm:text-[1.7rem] font-normal text-[#1C1B19] mb-3">
+                    <h3 className="font-display text-xl sm:text-[1.4rem] font-normal text-[#1C1B19] mb-2.5 leading-snug">
                       {service.title[language]}
                     </h3>
-                    <p className="text-sm text-[#57534E] leading-relaxed mb-6">
+                    <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed mb-5">
                       {service.summary[language]}
                     </p>
                   </div>
 
-                  <div className="pt-5 border-t border-[#EAE3D5] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {service.deliverables[language].map((item) => (
+                  <div className="pt-4 border-t border-[#EAE3D5] space-y-2">
+                    {service.deliverables[language].slice(0, 3).map((item) => (
                       <div key={item} className="flex items-center gap-2 text-xs text-[#2B2925]">
                         <Check className="w-3.5 h-3.5 text-[#8C6B37] shrink-0" />
                         <span>{item}</span>
@@ -141,9 +146,9 @@ export const AboutAndServices: React.FC<AboutAndServicesProps> = ({
 
       <SectionDivider variant="diamond" surface="alabaster" />
 
-      {/* 4, 5, 6, 7. Dedicated Service Spotlights */}
+      {/* 4. Alternating Featured Craft Spotlights (preserves float-slot-0..3 & stepped dividers) */}
       <section className="py-16 sm:py-24 bg-[#FAF8F4] space-y-16 sm:space-y-24">
-        {EDITABLE_SERVICES.map((service, idx) => {
+        {spotlightServices.map((service, idx) => {
           const reversed = idx % 2 === 1;
           return (
             <div
@@ -163,7 +168,7 @@ export const AboutAndServices: React.FC<AboutAndServicesProps> = ({
                     >
                       <ResilientImage
                         src={service.image}
-                        alt={service.title[language]}
+                        alt={`${service.title[language]} — Woodcast Design`}
                         fallbackTitle={service.title[language]}
                         className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                       />
@@ -176,7 +181,7 @@ export const AboutAndServices: React.FC<AboutAndServicesProps> = ({
                     }`}
                   >
                     <p className="text-xs font-medium tracking-[0.06em] text-[#8C6B37] mb-3">
-                      {dedicatedTags[idx]}
+                      {tDedicated.tags[idx]}
                     </p>
                     <h3
                       className="font-display font-normal text-[#1C1B19] leading-[1.14] mb-4"
@@ -221,7 +226,7 @@ export const AboutAndServices: React.FC<AboutAndServicesProps> = ({
                   </div>
                 </div>
               </RevealBlock>
-              {idx < EDITABLE_SERVICES.length - 1 && (
+              {idx < spotlightServices.length - 1 && (
                 <div className="pt-14 sm:pt-20">
                   <SectionDivider variant="stepped" surface="transparent" />
                 </div>

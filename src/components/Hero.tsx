@@ -21,7 +21,7 @@ export const Hero: React.FC<HeroProps> = ({ language }) => {
       <div className="absolute inset-0">
         <ResilientImage
           src={HERO_IMAGE}
-          alt="KK Design Studio luxury contemporary living room interior in Ahmedabad"
+          alt="Woodcast Design fluted wooden wall panels and backlit CNC geometric jali interior in Ahmedabad"
           eager
           sizes="100vw"
           className="w-full h-full object-cover object-center animate-float-hero"
@@ -51,16 +51,16 @@ export const Hero: React.FC<HeroProps> = ({ language }) => {
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <a
-              href="#contact"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-medium bg-[#C8A870] text-[#1C1B19] rounded-md hover:bg-[#D9BD8B] active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0"
+              href="#portfolio"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-medium tracking-[0.04em] bg-[#C8A870] text-[#1C1B19] rounded-md hover:bg-[#D9BD8B] active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0"
             >
               <span>{t.primaryCta}</span>
               <ArrowRight className="w-4 h-4" />
             </a>
 
             <a
-              href="#transformations"
-              className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-medium text-white border border-white/35 rounded-md hover:bg-white/10 hover:border-white/70 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0"
+              href="#contact"
+              className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-medium tracking-[0.04em] text-white border border-white/35 rounded-md hover:bg-white/10 hover:border-white/70 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0"
             >
               <span>{t.secondaryCta}</span>
               <ArrowDownRight className="w-4 h-4 text-[#C8A870]" />
