@@ -153,7 +153,7 @@ export const BeforeAfterShowcase: React.FC<BeforeAfterShowcaseProps> = ({ langua
   return (
     <section
       id="transformations"
-      className="pt-8 pb-20 sm:pt-10 sm:pb-28 bg-[#1C1B19] text-[#FAF8F4]"
+      className="pt-8 pb-20 sm:pt-10 sm:pb-28 bg-[#1C1B19] text-[#FAF8F4] perf-section"
     >
       <div className="pb-12 sm:pb-16">
         <SectionDivider variant="diamond" surface="charcoal" dark />
@@ -257,6 +257,7 @@ export const BeforeAfterShowcase: React.FC<BeforeAfterShowcaseProps> = ({ langua
               <ResilientImage
                 src={activeProject.afterImage}
                 alt={`${activeProject.title[language]} — ${t.afterLabel}`}
+                containerClassName="bg-[#181715]"
                 className="w-full h-full object-cover select-none pointer-events-none"
               />
             </div>
@@ -310,6 +311,7 @@ export const BeforeAfterShowcase: React.FC<BeforeAfterShowcaseProps> = ({ langua
               <ResilientImage
                 src={activeProject.afterImage}
                 alt={`${activeProject.title[language]} — ${t.afterLabel}`}
+                containerClassName="bg-[#181715]"
                 className="w-full h-full object-cover"
               />
               <span className="absolute top-4 left-4 px-3 py-1.5 text-xs font-medium bg-[#C8A870] text-[#1C1B19] rounded">

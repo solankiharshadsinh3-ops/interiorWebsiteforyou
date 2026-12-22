@@ -23,10 +23,12 @@
     overflow-x: clip;
     scrollbar-width: none;
     -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   body {
     overflow-x: clip;
+    overscroll-behavior-y: none;
     font-feature-settings: "kern" 1, "liga" 1;
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -69,32 +71,44 @@
 
 .animate-float-gentle {
   animation: floatGentle 4.2s ease-in-out infinite;
+  backface-visibility: hidden;
   will-change: transform;
 }
 
 .float-slot-0 {
   animation: floatGentle 3.8s ease-in-out 0s infinite;
+  backface-visibility: hidden;
   will-change: transform;
 }
 
 .float-slot-1 {
   animation: floatGentle 4.3s ease-in-out 0.65s infinite;
+  backface-visibility: hidden;
   will-change: transform;
 }
 
 .float-slot-2 {
   animation: floatGentle 4.7s ease-in-out 1.3s infinite;
+  backface-visibility: hidden;
   will-change: transform;
 }
 
 .float-slot-3 {
   animation: floatGentle 4.0s ease-in-out 1.95s infinite;
+  backface-visibility: hidden;
   will-change: transform;
 }
 
 .animate-float-hero {
   animation: floatHero 4.6s ease-in-out infinite;
+  backface-visibility: hidden;
   will-change: transform;
+}
+
+/* Skips layout/paint for offscreen sections without fixed lightboxes for 60fps scrolling */
+.perf-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
 }
 
 @media (prefers-reduced-motion: reduce) {

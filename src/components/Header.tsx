@@ -103,44 +103,36 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
     <header
       className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#FAF8F4]/95 backdrop-blur-lg border-b border-[#DDD4C2] shadow-[0_4px_24px_rgba(28,27,25,0.06)]'
-          : 'bg-[#161513]/45 backdrop-blur-md border-b border-white/12'
+          ? 'bg-[#FAF8F4]/95 backdrop-blur-md border-b border-[#DDD4C2] shadow-[0_4px_24px_rgba(28,27,25,0.06)]'
+          : 'bg-[#161513]/45 backdrop-blur-sm border-b border-white/12'
       }`}
     >
       <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
-        {/* Zone 1: Bespoke Architectural Woodcraft Monogram & Wordmark */}
+        {/* Zone 1: Official Woodcast Design Brand Logo & Wordmark */}
         <a
           href="#hero"
-          className={`inline-flex items-center gap-2.5 sm:gap-3 whitespace-nowrap min-w-0 transition-colors ${
+          className={`inline-flex items-center gap-2 sm:gap-3 whitespace-nowrap min-w-0 transition-colors ${
             scrolled ? 'text-[#1C1B19]' : 'text-white'
           }`}
+          aria-label="WOODCAST DESIGN — Home"
         >
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 28 28"
-            fill="none"
-            aria-hidden="true"
-            className="hidden min-[360px]:block w-6 h-6 sm:w-7 sm:h-7 shrink-0"
+          <span
+            className={`inline-flex shrink-0 overflow-hidden rounded-[6px] border transition-all duration-300 shadow-sm ${
+              scrolled
+                ? 'border-[#C8A870]/60 shadow-[0_2px_8px_rgba(28,27,25,0.12)]'
+                : 'border-[#E5D5B5]/55 shadow-[0_2px_10px_rgba(0,0,0,0.3)]'
+            }`}
           >
-            <rect
-              x="1.5"
-              y="1.5"
-              width="25"
-              height="25"
-              rx="2"
-              stroke={scrolled ? '#8C6B37' : '#C8A870'}
-              strokeWidth="1.25"
+            <img
+              src={STUDIO_INFO.logo}
+              alt="WOODCAST DESIGN Logo"
+              width={141}
+              height={101}
+              decoding="async"
+              className="block h-9 w-[50px] sm:h-11 sm:w-[62px] object-cover object-center"
             />
-            <path
-              d="M5.5 9L7.75 19L10.25 11.5L12.75 19L15 9M17.5 9H19.75C21.8 9 23 10.6 23 14C23 17.4 21.8 19 19.75 19H17.5V9Z"
-              stroke={scrolled ? '#1C1B19' : '#FAF8F4'}
-              strokeWidth="1.25"
-              strokeLinecap="square"
-              strokeLinejoin="miter"
-            />
-          </svg>
-          <span className="font-display text-[15px] sm:text-xl lg:text-[22px] font-medium tracking-[0.06em] sm:tracking-[0.12em] truncate">
+          </span>
+          <span className="font-display text-[13px] min-[390px]:text-[15px] sm:text-xl lg:text-[21px] font-medium tracking-[0.05em] sm:tracking-[0.11em] truncate">
             WOODCAST DESIGN
           </span>
         </a>
@@ -288,6 +280,7 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
                 sub: true,
               })),
               { href: '#portfolio', label: t.nav.portfolio },
+              { href: '#sacred-art', label: TRANSLATIONS[language].sacredArt.kicker },
               { href: '#transformations', label: t.nav.transformations },
               { href: '#process', label: t.nav.process },
               { href: '#contact', label: t.nav.contact },

@@ -15,7 +15,7 @@ export const Footer: React.FC<FooterProps> = ({ language, onLanguageChange }) =>
   const tFooter = TRANSLATIONS[language].footer;
 
   return (
-    <footer className="bg-[#1C1B19] text-[#EDE8DF]">
+    <footer className="bg-[#1C1B19] text-[#EDE8DF] perf-section">
       <div className="pt-6">
         <SectionDivider variant="diamond" surface="charcoal" dark />
       </div>
@@ -24,9 +24,28 @@ export const Footer: React.FC<FooterProps> = ({ language, onLanguageChange }) =>
           <div className="lg:col-span-4 space-y-4">
             <a
               href="#hero"
-              className="font-display text-2xl font-normal tracking-[0.06em] text-white inline-block"
+              className="inline-flex items-center gap-3.5 group"
+              aria-label="WOODCAST DESIGN — Back to top"
             >
-              WOODCAST DESIGN
+              <span className="inline-flex shrink-0 overflow-hidden rounded-lg border border-[#C8A870]/50 shadow-[0_6px_20px_rgba(0,0,0,0.35)]">
+                <img
+                  src={STUDIO_INFO.logo}
+                  alt="WOODCAST DESIGN Logo"
+                  width={141}
+                  height={101}
+                  loading="lazy"
+                  decoding="async"
+                  className="block h-14 w-[78px] sm:h-16 sm:w-[90px] object-cover object-center transition-transform duration-300 group-hover:scale-[1.04]"
+                />
+              </span>
+              <span className="flex flex-col">
+                <span className="font-display text-2xl font-normal tracking-[0.06em] text-white leading-tight">
+                  WOODCAST DESIGN
+                </span>
+                <span className="text-[11px] tracking-[0.14em] uppercase text-[#C8A870] mt-0.5">
+                  Redefining Wood
+                </span>
+              </span>
             </a>
             <p className="text-sm text-[#B8B0A3] leading-relaxed max-w-sm">
               {tFooter.tagline}
@@ -62,6 +81,11 @@ export const Footer: React.FC<FooterProps> = ({ language, onLanguageChange }) =>
               <li>
                 <a href="#portfolio" className="hover:text-white transition-colors">
                   {tNav.portfolio}
+                </a>
+              </li>
+              <li>
+                <a href="#sacred-art" className="hover:text-white transition-colors">
+                  {TRANSLATIONS[language].sacredArt.kicker}
                 </a>
               </li>
               <li>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'woodcast-design-v1';
+const CACHE_NAME = 'woodcast-design-v3';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -22,7 +22,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for local optimized images (AVIF/WebP/JPG) and hashed build assets
+  // Cache-first for local optimized images, uploaded workshop assets, and hashed build assets
   if (
     url.pathname.startsWith('/src/assets/images/') ||
     url.pathname.startsWith('/assets/')

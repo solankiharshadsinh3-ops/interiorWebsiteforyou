@@ -34,7 +34,7 @@ export const ScrollProgressBar: React.FC = () => {
       aria-hidden="true"
     >
       <div
-        className="h-full origin-left bg-gradient-to-r from-[#8C6B37] via-[#C8A870] to-[#8C6B37] transition-transform duration-75 ease-out will-change-transform"
+        className="h-full origin-left bg-gradient-to-r from-[#8C6B37] via-[#C8A870] to-[#8C6B37] will-change-transform"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>
@@ -213,6 +213,8 @@ interface ResilientImageProps {
   src: string;
   alt: string;
   className?: string;
+  containerClassName?: string;
+  objectPosition?: string;
   eager?: boolean;
   sizes?: string;
   fallbackTitle?: string;
@@ -222,6 +224,8 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   src,
   alt,
   className = '',
+  containerClassName = 'bg-[#EAE3D5]',
+  objectPosition,
   eager = false,
   sizes = '(max-width: 768px) 100vw, 50vw',
   fallbackTitle,
@@ -230,7 +234,15 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   const [loaded, setLoaded] = useState(false);
 
   const isLocalOptimized = src.startsWith('/src/assets/images/') && src.endsWith('.jpg');
-  const base = isLocalOptimized ? src.slice(0, -4) : '';
+  const isUploadedPhoto =
+    src.startsWith('/assets/aistudio/') &&
+    src.endsWith('.png') &&
+    !src.endsWith('image_877c730d.png');
+  const base = isLocalOptimized
+    ? src.slice(0, -4)
+    : isUploadedPhoto
+    ? src.slice(0, -4)
+    : '';
 
   if (failed) {
     return (
@@ -248,10 +260,10 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   }
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#EAE3D5]">
+    <div className={`relative w-full h-full overflow-hidden ${containerClassName}`}>
       {!loaded && (
         <div
-          className="absolute inset-0 bg-[#EAE3D5]"
+          className={`absolute inset-0 ${containerClassName}`}
           aria-hidden="true"
         />
       )}
@@ -270,6 +282,7 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
             />
           </>
         )}
+        {isUploadedPhoto && <source type="image/webp" srcSet={`${base}.webp`} />}
         <img
           src={src}
           alt={alt}
@@ -279,6 +292,7 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
           referrerPolicy="no-referrer"
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
+          style={objectPosition ? { objectPosition } : undefined}
           className={`transition-opacity duration-300 ${loaded || eager ? 'opacity-100' : 'opacity-0'} ${className}`}
         />
       </picture>

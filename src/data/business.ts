@@ -1,5 +1,6 @@
 export const STUDIO_INFO = {
   name: 'WOODCAST DESIGN',
+  logo: '/assets/aistudio/image_877c730d.png',
   category: 'Interior Designer',
   phoneDisplay: '093758 07378',
   phoneHref: 'tel:+919375807378',

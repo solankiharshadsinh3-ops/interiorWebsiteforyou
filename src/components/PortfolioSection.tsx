@@ -107,62 +107,131 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language }) 
           </div>
         </RevealBlock>
 
-        {/* Asymmetric Editorial Gallery Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
-          {filteredItems.map((item, idx) => {
-            const spanClass =
-              filter === 'all' ? item.aspectClass : 'lg:col-span-6';
-            const heightClass =
-              filter === 'all' && idx === 0
-                ? 'h-[320px] sm:h-[420px] lg:h-[580px]'
-                : 'h-[280px] sm:h-[320px] lg:h-[278px]';
+        {/* Ratio-Matched Full-Bleed Gallery (Zero Letterbox Bars, Zero Orphan Cards) */}
+        {(() => {
+          const renderCard = (
+            item: PortfolioItem,
+            aspectBoxClass: string,
+            sizesHint: string,
+            extraColClass = ''
+          ) => (
+            <article
+              key={item.id}
+              className={`${extraColClass} group relative rounded-xl overflow-hidden border border-[#E2DAC9] bg-[#FAF8F4] flex flex-col transition-all duration-300 hover:border-[#C8A870] hover:shadow-[0_14px_34px_rgba(28,27,25,0.08)]`}
+            >
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxIndex(filteredItems.findIndex((i) => i.id === item.id))
+                }
+                className="w-full h-full text-left flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-[#8C6B37] cursor-pointer"
+              >
+                <div className={`relative w-full ${aspectBoxClass} overflow-hidden bg-[#EAE3D5]`}>
+                  <ResilientImage
+                    src={item.image}
+                    alt={item.title[language]}
+                    fallbackTitle={item.title[language]}
+                    containerClassName="bg-[#EAE3D5]"
+                    objectPosition={item.objectPosition}
+                    sizes={sizesHint}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+                  />
+                  <span
+                    className="absolute bottom-3.5 right-3.5 w-9 h-9 rounded-full bg-[#1C1B19]/70 text-[#FAF8F4] backdrop-blur-[2px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    <Expand className="w-4 h-4" />
+                  </span>
+                </div>
+
+                {/* Editorial caption */}
+                <div className="p-5 bg-[#FAF8F4] border-t border-[#E2DAC9] flex items-start justify-between gap-4 flex-1">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534E] mb-1.5">
+                      <span>{item.subtitle[language]}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="tabular-nums">{item.dimensions}</span>
+                    </div>
+                    <h3 className="font-display text-xl sm:text-[1.4rem] font-normal text-[#1C1B19] group-hover:text-[#8C6B37] transition-colors leading-snug">
+                      {item.title[language]}
+                    </h3>
+                    <p className="text-xs text-[#57534E] mt-1">
+                      {item.palette[language]}
+                    </p>
+                  </div>
+                  <span
+                    className="w-8 h-8 rounded-full border border-[#D5CCB9] flex items-center justify-center text-[#1C1B19] group-hover:bg-[#1C1B19] group-hover:text-[#FAF8F4] group-hover:border-[#1C1B19] transition-colors shrink-0 mt-1"
+                    aria-hidden="true"
+                  >
+                    <Expand className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </button>
+            </article>
+          );
+
+          if (filter === 'all') {
+            const wideItems = filteredItems.filter((i) => i.layoutGroup === 'featured-wide');
+            const squareItems = filteredItems.filter((i) => i.layoutGroup === 'square-feature');
+            const portraitItems = filteredItems.filter((i) => i.layoutGroup === 'portrait-grid');
 
             return (
-              <div
-                key={item.id}
-                className={`${spanClass} group relative rounded-xl overflow-hidden border border-[#E2DAC9] bg-[#F3EFE7] cursor-pointer`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setLightboxIndex(idx)}
-                  className="w-full h-full text-left block focus-visible:outline-2 focus-visible:outline-[#8C6B37] cursor-pointer"
-                >
-                  <div className={`w-full ${filter === 'all' ? heightClass : 'h-[300px] sm:h-[340px]'} overflow-hidden`}>
-                    <ResilientImage
-                      src={item.image}
-                      alt={item.title[language]}
-                      fallbackTitle={item.title[language]}
-                      className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                    />
+              <div className="space-y-6">
+                {wideItems.length > 0 && (
+                  <div className="grid grid-cols-1 gap-6">
+                    {wideItems.map((item) =>
+                      renderCard(
+                        item,
+                        'aspect-[16/9] lg:max-h-[540px]',
+                        '(max-width: 1200px) 100vw, 1200px'
+                      )
+                    )}
                   </div>
+                )}
 
-                  {/* Subtle gradient scrim + editorial caption */}
-                  <div className="p-5 sm:p-6 bg-[#FAF8F4] border-t border-[#E2DAC9] flex items-start justify-between gap-4">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534E] mb-1.5">
-                        <span>{item.subtitle[language]}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">{item.dimensions}</span>
-                      </div>
-                      <h3 className="font-display text-xl sm:text-2xl font-normal text-[#1C1B19] group-hover:text-[#8C6B37] transition-colors">
-                        {item.title[language]}
-                      </h3>
-                      <p className="text-xs text-[#57534E] mt-1">
-                        {item.palette[language]}
-                      </p>
-                    </div>
-                    <span
-                      className="w-9 h-9 rounded-full border border-[#D5CCB9] flex items-center justify-center text-[#1C1B19] group-hover:bg-[#1C1B19] group-hover:text-[#FAF8F4] group-hover:border-[#1C1B19] transition-colors shrink-0 mt-1"
-                      aria-hidden="true"
-                    >
-                      <Expand className="w-4 h-4" />
-                    </span>
+                {squareItems.length > 0 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    {squareItems.map((item) =>
+                      renderCard(
+                        item,
+                        'aspect-square',
+                        '(max-width: 640px) 100vw, 380px'
+                      )
+                    )}
                   </div>
-                </button>
+                )}
+
+                {portraitItems.length > 0 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {portraitItems.map((item) =>
+                      renderCard(
+                        item,
+                        'aspect-[3/4]',
+                        '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px'
+                      )
+                    )}
+                  </div>
+                )}
               </div>
             );
-          })}
-        </div>
+          }
+
+          return (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredItems.map((item) => {
+                const isWide = item.layoutGroup === 'featured-wide';
+                return renderCard(
+                  item,
+                  isWide ? 'aspect-[16/9]' : 'aspect-[3/4]',
+                  isWide
+                    ? '(max-width: 1024px) 100vw, 780px'
+                    : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px',
+                  isWide ? 'sm:col-span-2' : ''
+                );
+              })}
+            </div>
+          );
+        })()}
 
         <p className="mt-6 text-xs text-[#57534E] text-center max-w-2xl mx-auto leading-relaxed">
           {t.placeholderNote}
@@ -214,12 +283,13 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ language }) 
           )}
 
           <div className="max-w-5xl w-full bg-[#1C1B19] border border-white/10 rounded-xl overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-8 aspect-[4/3] lg:aspect-auto lg:h-[540px] bg-black">
+            <div className="lg:col-span-8 bg-[#0F0E0D] flex items-center justify-center p-3 sm:p-5 h-[50vh] lg:h-[72vh]">
               <ResilientImage
                 src={activeItem.image}
                 alt={activeItem.title[language]}
+                containerClassName="bg-[#0F0E0D]"
                 eager
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             </div>
             <div className="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between bg-[#1C1B19] text-[#FAF8F4]">

@@ -9,6 +9,9 @@ import { FloatingActions, Footer } from './components/FooterAndFloating';
 const PortfolioSection = lazy(() =>
   import('./components/PortfolioSection').then((m) => ({ default: m.PortfolioSection }))
 );
+const SacredTempleSection = lazy(() =>
+  import('./components/SacredTempleSection').then((m) => ({ default: m.SacredTempleSection }))
+);
 const BeforeAfterShowcase = lazy(() =>
   import('./components/BeforeAfterShowcase').then((m) => ({ default: m.BeforeAfterShowcase }))
 );
@@ -48,6 +51,27 @@ export default function App() {
     return () => window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
   }, []);
 
+  // Idle-prefetch lazy sections after first paint for zero-stall smooth scrolling
+  useEffect(() => {
+    const prefetch = () => {
+      void import('./components/PortfolioSection');
+      void import('./components/SacredTempleSection');
+      void import('./components/BeforeAfterShowcase');
+      void import('./components/ProcessTrustFaq');
+      void import('./components/ContactAndLocation');
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(prefetch, { timeout: 2000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(prefetch, 900);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#FAF8F4] text-[#1C1B19] flex flex-col">
       {mapsQuotaExceeded && (
@@ -78,6 +102,9 @@ export default function App() {
         />
         <Suspense fallback={<div className="min-h-[480px] bg-[#FAF8F4]" aria-hidden="true" />}>
           <PortfolioSection language={language} />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-[520px] bg-[#F3EFE7]" aria-hidden="true" />}>
+          <SacredTempleSection language={language} />
         </Suspense>
         <Suspense fallback={<div className="min-h-[520px] bg-[#1C1B19]" aria-hidden="true" />}>
           <BeforeAfterShowcase language={language} />

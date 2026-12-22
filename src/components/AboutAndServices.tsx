@@ -164,13 +164,16 @@ export const AboutAndServices: React.FC<AboutAndServicesProps> = ({
                     }`}
                   >
                     <div
-                      className={`group h-full min-h-[290px] sm:min-h-[380px] rounded-xl overflow-hidden border border-[#E2DAC9] float-slot-${idx}`}
+                      className={`group aspect-[4/5] sm:aspect-[3/4] max-h-[540px] w-full rounded-xl overflow-hidden border border-[#E2DAC9] bg-[#EAE3D5] float-slot-${idx}`}
                     >
                       <ResilientImage
                         src={service.image}
                         alt={`${service.title[language]} — Woodcast Design`}
                         fallbackTitle={service.title[language]}
-                        className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                        containerClassName="bg-[#EAE3D5]"
+                        objectPosition={service.objectPosition}
+                        sizes="(max-width: 1024px) 100vw, 560px"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
                       />
                     </div>
                   </div>

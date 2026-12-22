@@ -58,6 +58,23 @@ export interface TranslationBundle {
     previous: string;
     next: string;
   };
+  sacredArt: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    respectNote: string;
+    filters: {
+      all: string;
+      deityCarvings: string;
+      templeDoors: string;
+      spiritualArt: string;
+    };
+    viewDetails: string;
+    inquirePiece: string;
+    closeLightbox: string;
+    previous: string;
+    next: string;
+  };
   beforeAfter: {
     kicker: string;
     title: string;
@@ -231,9 +248,9 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       kicker: 'Design Gallery',
       title: 'Our Craftsmanship. Your Inspiration.',
       subtitle:
-        'Browse visual concepts across CNC cutting, MDF designs, 3D wood carving, decorative wall panels, and custom interior woodwork.',
+        'Explore genuine Woodcast Design workshop pieces across CNC cutting, MDF designs, 3D wood carving, decorative wall panels, and architectural woodwork.',
       placeholderNote:
-        'Reference visual concepts are shown as editable placeholders and do not represent verified completed Woodcast Design installations. Follow our Instagram for current studio updates.',
+        'All gallery items above showcase real Woodcast Design workshop photographs. Tap any piece to inspect details up close or inquire via WhatsApp.',
       filters: {
         all: 'All Designs',
         cncCutting: 'CNC Cutting',
@@ -242,9 +259,28 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         decorativePanels: 'Decorative Panels',
         interiorWoodwork: 'Interior Woodwork',
       },
-      viewDetails: 'Inspect Concept',
+      viewDetails: 'Inspect Design',
       closeLightbox: 'Close viewer',
       inquireStyle: 'Ask About This Design',
+      previous: 'Previous',
+      next: 'Next',
+    },
+    sacredArt: {
+      kicker: 'Sacred & Temple Collection',
+      title: 'Devotional Carvings & Mandir Woodwork',
+      subtitle:
+        'Dedicated, respectfully framed showcase of our handcrafted deity carvings, backlit mandir doors, and spiritual wooden artworks.',
+      respectNote:
+        'Every sacred artwork is displayed uncropped in full frame. Tap any piece to view fine carving details closely.',
+      filters: {
+        all: 'All Sacred Works',
+        deityCarvings: 'Deity Carvings',
+        templeDoors: 'Mandir & Doors',
+        spiritualArt: 'Spiritual Art',
+      },
+      viewDetails: 'View Full Artwork',
+      inquirePiece: 'Inquire for Custom Temple Piece',
+      closeLightbox: 'Close viewer',
       previous: 'Previous',
       next: 'Next',
     },
@@ -359,10 +395,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       kicker: 'Instagram · @woodcast_design',
       title: 'Explore Our Creative World.',
       subtitle:
-        'Discover woodworking details, CNC patterns, decorative panels, and fresh design inspiration on our official Instagram profile.',
+        'Discover real woodworking details, CNC patterns, decorative panels, and fresh design inspiration on our official Instagram profile.',
       cta: 'FOLLOW US ON INSTAGRAM',
       previewNote:
-        'Preview tiles above use curated placeholder visuals until live Instagram media is connected. Tap below to view @woodcast_design directly.',
+        'Featured Woodcast Design pieces shown above. Tap any photo or the button to visit @woodcast_design on Instagram.',
     },
     faq: {
       kicker: 'Frequently Asked Questions',
@@ -531,9 +567,9 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       kicker: 'ડિઝાઇન ગેલેરી',
       title: 'અમારી કારીગરી. તમારી પ્રેરણા.',
       subtitle:
-        'CNC કટિંગ, MDF ડિઝાઇન્સ, 3D વુડ કાર્વિંગ, ડેકોરેટિવ પેનલ્સ અને ઇન્ટિરિયર વુડવર્કના વિઝ્યુઅલ કોન્સેપ્ટ્સ જુઓ.',
+        'CNC કટિંગ, MDF ડિઝાઇન્સ, 3D વુડ કાર્વિંગ, ડેકોરેટિવ પેનલ્સ અને આર્કિટેક્ચરલ વુડવર્કના અસલ વુડકાસ્ટ ડિઝાઇન ફોટા જુઓ.',
       placeholderNote:
-        'અહીં બતાવેલ છબીઓ એડિટેબલ રેફરન્સ કોન્સેપ્ટ્સ છે; તે Woodcast Design ના ચકાસાયેલા પૂર્ણ થયેલા પ્રોજેક્ટ્સ નથી. તાજા અપડેટ્સ માટે અમારું Instagram જુઓ.',
+        'ઉપરની ગેલેરીમાં Woodcast Design ના અસલ વર્કશોપ ફોટા દર્શાવ્યા છે. વિગતવાર જોવા અથવા WhatsApp પર પૂછપરછ કરવા કોઈપણ ડિઝાઇન પર ક્લિક કરો.',
       filters: {
         all: 'બધી ડિઝાઇન્સ',
         cncCutting: 'CNC કટિંગ',
@@ -542,9 +578,28 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         decorativePanels: 'ડેકોરેટિવ પેનલ્સ',
         interiorWoodwork: 'ઇન્ટિરિયર વુડવર્ક',
       },
-      viewDetails: 'કોન્સેપ્ટ જુઓ',
+      viewDetails: 'ડિઝાઇન જુઓ',
       closeLightbox: 'બંધ કરો',
       inquireStyle: 'આ ડિઝાઇન વિશે પૂછો',
+      previous: 'પાછળ',
+      next: 'આગળ',
+    },
+    sacredArt: {
+      kicker: 'પવિત્ર અને મંદિર કલેક્શન',
+      title: 'ભગવાનની કોતરણી અને મંદિર વુડવર્ક',
+      subtitle:
+        'ભગવાનની કાર્વિંગ, બેકલિટ મંદિર દરવાજા અને આધ્યાત્મિક વુડન કલાકૃતિઓનું આદરપૂર્વક અને સંપૂર્ણ ફ્રેમમાં પ્રદર્શન.',
+      respectNote:
+        'દરેક પવિત્ર કલાકૃતિને કોઈપણ કટિંગ વગર સંપૂર્ણ ફ્રેમમાં દર્શાવવામાં આવી છે. બારીક કોતરણી જોવા માટે ક્લિક કરો.',
+      filters: {
+        all: 'બધી પવિત્ર કૃતિઓ',
+        deityCarvings: 'ભગવાનની કોતરણી',
+        templeDoors: 'મંદિર અને દરવાજા',
+        spiritualArt: 'આધ્યાત્મિક આર્ટ',
+      },
+      viewDetails: 'સંપૂર્ણ ફોટો જુઓ',
+      inquirePiece: 'કસ્ટમ મંદિર ડિઝાઇન માટે પૂછો',
+      closeLightbox: 'બંધ કરો',
       previous: 'પાછળ',
       next: 'આગળ',
     },
@@ -652,10 +707,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       kicker: 'Instagram · @woodcast_design',
       title: 'અમારી સર્જનાત્મક દુનિયા નિહાળો.',
       subtitle:
-        'અમારા ઓફિશિયલ Instagram પ્રોફાઇલ પર વુડવર્કિંગ ડિટેલ્સ, CNC પેટર્ન, ડેકોરેટિવ પેનલ્સ અને નવી ડિઝાઇન પ્રેરણા જુઓ.',
+        'અમારા ઓફિશિયલ Instagram પ્રોફાઇલ પર અસલ વુડવર્કિંગ ડિટેલ્સ, CNC પેટર્ન, ડેકોરેટિવ પેનલ્સ અને નવી ડિઝાઇન પ્રેરણા જુઓ.',
       cta: 'INSTAGRAM પર ફોલો કરો',
       previewNote:
-        'ઉપરના પ્રિવ્યુ ટાઇલ્સ હાલ ક્યુરેટેડ પ્લેસહોલ્ડર ફોટા વાપરે છે. @woodcast_design સીધું જોવા નીચે ક્લિક કરો.',
+        'ઉપર Woodcast Design ના અસલ ફોટા બતાવ્યા છે. @woodcast_design ની મુલાકાત લેવા નીચે ક્લિક કરો.',
     },
     faq: {
       kicker: 'સામાન્ય પ્રશ્નો',
@@ -824,9 +879,9 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       kicker: 'डिज़ाइन गैलरी',
       title: 'हमारी कारीगरी. आपकी प्रेरणा.',
       subtitle:
-        'CNC कटिंग, MDF डिज़ाइन, 3D वुड कार्विंग, डेकोरेटिव पैनल और इंटीरियर वुडवर्क के विज़ुअल कॉन्सेप्ट्स देखें।',
+        'CNC कटिंग, MDF डिज़ाइन, 3D वुड कार्विंग, डेकोरेटिव पैनल और आर्किटेक्चरल वुडवर्क की वास्तविक वुडकास्ट डिज़ाइन फ़ोटो देखें।',
       placeholderNote:
-        'यहाँ दिखाई गई छवियाँ संपादन योग्य रेफरेंस कॉन्सेप्ट्स हैं; ये Woodcast Design के प्रमाणित पूर्ण प्रोजेक्ट्स नहीं हैं। नवीनतम अपडेट के लिए हमारा Instagram देखें।',
+        'ऊपर गैलरी में Woodcast Design की वास्तविक वर्कशॉप फ़ोटो दिखाई गई हैं। बारीकी से देखने या WhatsApp पर पूछताछ के लिए किसी भी डिज़ाइन पर टैप करें।',
       filters: {
         all: 'सभी डिज़ाइन',
         cncCutting: 'CNC कटिंग',
@@ -835,9 +890,28 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         decorativePanels: 'डेकोरेटिव पैनल',
         interiorWoodwork: 'इंटीरियर वुडवर्क',
       },
-      viewDetails: 'कॉन्सेप्ट देखें',
+      viewDetails: 'डिज़ाइन देखें',
       closeLightbox: 'बंद करें',
       inquireStyle: 'इस डिज़ाइन के बारे में पूछें',
+      previous: 'पिछला',
+      next: 'अगला',
+    },
+    sacredArt: {
+      kicker: 'पावन एवं मंदिर संग्रह',
+      title: 'देव मूर्ति नक्काशी और मंदिर वुडवर्क',
+      subtitle:
+        'भगवान की कार्विंग, बैकलिट मंदिर दरवाज़े और आध्यात्मिक वुडन कलाकृतियों का सम्मानपूर्वक एवं पूर्ण फ्रेम में प्रदर्शन।',
+      respectNote:
+        'प्रत्येक पवित्र कलाकृति को बिना किसी कटिंग के पूर्ण फ्रेम में दिखाया गया है। बारीक नक्काशी देखने के लिए टैप करें।',
+      filters: {
+        all: 'सभी पावन कृतियाँ',
+        deityCarvings: 'देव नक्काशी',
+        templeDoors: 'मंदिर व दरवाज़े',
+        spiritualArt: 'आध्यात्मिक कला',
+      },
+      viewDetails: 'पूर्ण चित्र देखें',
+      inquirePiece: 'कस्टम मंदिर डिज़ाइन पूछें',
+      closeLightbox: 'बंद करें',
       previous: 'पिछला',
       next: 'अगला',
     },
@@ -945,10 +1019,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       kicker: 'Instagram · @woodcast_design',
       title: 'हमारी रचनात्मक दुनिया देखें।',
       subtitle:
-        'हमारे आधिकारिक Instagram प्रोफाइल पर वुडवर्किंग डिटेल्स, CNC पैटर्न, डेकोरेटिव पैनल और ताज़ा डिज़ाइन प्रेरणा देखें।',
+        'हमारे आधिकारिक Instagram प्रोफाइल पर वास्तविक वुडवर्किंग डिटेल्स, CNC पैटर्न, डेकोरेटिव पैनल और ताज़ा डिज़ाइन प्रेरणा देखें।',
       cta: 'INSTAGRAM पर फॉलो करें',
       previewNote:
-        'ऊपर दिखाए गए प्रीव्यू कार्ड्स अभी क्यूरेटेड प्लेसहोल्डर छवियों का उपयोग करते हैं। @woodcast_design सीधे देखने के लिए नीचे क्लिक करें।',
+        'ऊपर Woodcast Design की वास्तविक कृतियाँ दिखाई गई हैं। @woodcast_design देखने के लिए नीचे क्लिक करें।',
     },
     faq: {
       kicker: 'अक्सर पूछे जाने वाले प्रश्न',

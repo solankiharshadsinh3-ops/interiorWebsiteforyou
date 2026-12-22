@@ -111,7 +111,7 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
       <SectionDivider variant="arch" surface="ivory" />
 
       {/* 14. Contact & Project Inquiry Section */}
-      <section id="contact" className="py-20 sm:py-28 bg-[#F3EFE7] scroll-mt-20">
+      <section id="contact" className="py-20 sm:py-28 bg-[#F3EFE7] scroll-mt-20 perf-section">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <RevealBlock>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -425,7 +425,7 @@ export const ContactAndLocation: React.FC<ContactAndLocationProps> = ({
       <SectionDivider variant="stepped" surface="alabaster" />
 
       {/* 15. Google Maps Location */}
-      <section id="location" className="py-20 sm:py-28 bg-[#FAF8F4]">
+      <section id="location" className="py-20 sm:py-28 bg-[#FAF8F4] perf-section">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <RevealBlock>
             <div className="mb-12">

@@ -31,7 +31,7 @@ export const ProcessTrustFaq: React.FC<ProcessTrustFaqProps> = ({ language }) =>
       <SectionDivider variant="diamond" surface="ivory" />
 
       {/* 10. Why Choose Us (6 Core Strengths) */}
-      <section className="py-20 sm:py-28 bg-[#FAF8F4]">
+      <section className="py-20 sm:py-28 bg-[#FAF8F4] perf-section">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <RevealBlock>
             <div className="max-w-2xl mb-14">
@@ -70,7 +70,7 @@ export const ProcessTrustFaq: React.FC<ProcessTrustFaqProps> = ({ language }) =>
       <SectionDivider variant="stepped" surface="ivory" />
 
       {/* 11. Our Design Process (6 Steps) */}
-      <section id="process" className="py-20 sm:py-28 bg-[#F3EFE7] scroll-mt-20">
+      <section id="process" className="py-20 sm:py-28 bg-[#F3EFE7] scroll-mt-20 perf-section">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <RevealBlock>
             <div className="max-w-2xl mb-14">
@@ -117,7 +117,7 @@ export const ProcessTrustFaq: React.FC<ProcessTrustFaqProps> = ({ language }) =>
       <SectionDivider variant="arch" surface="alabaster" />
 
       {/* 12. Google Business Trust Section (Verified Details — No Invented Reviews) */}
-      <section className="py-20 sm:py-24 bg-[#FAF8F4]">
+      <section className="py-20 sm:py-24 bg-[#FAF8F4] perf-section">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <RevealBlock>
             <div className="rounded-xl border border-[#E2DAC9] bg-[#F3EFE7] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -216,7 +216,7 @@ export const ProcessTrustFaq: React.FC<ProcessTrustFaqProps> = ({ language }) =>
       <SectionDivider variant="stepped" surface="ivory" />
 
       {/* Instagram Creative Gallery Section */}
-      <section className="py-20 sm:py-24 bg-[#F3EFE7]">
+      <section className="py-20 sm:py-24 bg-[#F3EFE7] perf-section">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <RevealBlock>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -249,7 +249,7 @@ export const ProcessTrustFaq: React.FC<ProcessTrustFaqProps> = ({ language }) =>
             </div>
           </RevealBlock>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
             {INSTAGRAM_GALLERY_ITEMS.map((item, idx) => (
               <RevealBlock key={item.id} delayMs={idx * 40}>
                 <a
@@ -257,15 +257,17 @@ export const ProcessTrustFaq: React.FC<ProcessTrustFaqProps> = ({ language }) =>
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={item.caption[language]}
-                  className="group block relative aspect-square rounded-lg overflow-hidden border border-[#E2DAC9] bg-[#FAF8F4]"
+                  className="group block relative aspect-[4/5] rounded-lg overflow-hidden border border-[#E2DAC9] bg-[#EAE3D5] transition-all duration-300 hover:border-[#C8A870] hover:shadow-[0_10px_24px_rgba(28,27,25,0.08)]"
                 >
                   <ResilientImage
                     src={item.image}
                     alt={item.caption[language]}
+                    containerClassName="bg-[#EAE3D5]"
+                    objectPosition={item.objectPosition}
                     sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 200px"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-[#1C1B19]/0 group-hover:bg-[#1C1B19]/45 transition-colors flex items-center justify-center">
+                  <div className="absolute inset-0 bg-[#1C1B19]/0 group-hover:bg-[#1C1B19]/40 transition-colors flex items-center justify-center">
                     <Instagram className="w-5 h-5 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
                 </a>
@@ -282,7 +284,7 @@ export const ProcessTrustFaq: React.FC<ProcessTrustFaqProps> = ({ language }) =>
       <SectionDivider variant="diamond" surface="alabaster" />
 
       {/* 13. Frequently Asked Questions */}
-      <section className="py-20 sm:py-28 bg-[#FAF8F4]">
+      <section className="py-20 sm:py-28 bg-[#FAF8F4] perf-section">
         <div className="max-w-[920px] mx-auto px-5 sm:px-8">
           <RevealBlock>
             <div className="text-center mb-12">
